@@ -1,4 +1,4 @@
-# Devfin
+# Devfin Tech
 
 The company website for **Devfin**, a software team in Cambodia that builds websites, mobile apps and business systems (loan, hotel, POS, school management).
 
