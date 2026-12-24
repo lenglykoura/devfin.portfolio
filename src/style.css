@@ -1,6 +1,94 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* ============================================================
+   THEME COLOURS
+   Dark is the default. `html.light` flips the slate scale, so classes like
+   text-slate-400 or border-slate-800 work in both themes without `dark:` copies.
+   Use text-strong (not text-white) for text that sits on the page itself.
+   ============================================================ */
+@theme {
+  --color-strong: #ffffff;
+  --color-page: #121416;
+  --color-page-alt: #16191c;
+  --color-nav: #121416;
+  --color-panel: #1a1d21;
+  --color-hot: #1a1d21;
+  --color-accent: #9dbfe6;
+
+  /* Hero terminal: text in quotes, and finished steps */
+  --color-code-string: #d9b777;
+  --color-code-done: #86c5a0;
+}
+
+/* .theme-dark is for parts that stay dark in both themes, such as text on top of photos */
+:root,
+.theme-dark {
+  color-scheme: dark;
+
+  --color-strong: #ffffff;
+  --color-accent: #9dbfe6;
+
+  /* Neutral greys */
+  --color-slate-100: #eff1f3;
+  --color-slate-200: #dfe2e6;
+  --color-slate-300: #c6cbd1;
+  --color-slate-400: #a3aab3;
+  --color-slate-500: #868e98;
+  --color-slate-600: #545b64;
+  --color-slate-700: #3a3f46;
+  --color-slate-800: #2a2e33;
+  --color-slate-900: #1a1d21;
+  --color-slate-950: #0e1012;
+
+  /* One accent, from the logo's navy: 600 and 700 are filled buttons, the rest is text and lines */
+  --color-blue-300: var(--color-accent);
+  --color-blue-400: var(--color-accent);
+  --color-blue-500: var(--color-accent);
+  --color-blue-600: #2f5d94;
+  --color-blue-700: #3b6ea9;
+  --color-cyan-300: var(--color-accent);
+  --color-cyan-400: var(--color-accent);
+  --color-cyan-500: var(--color-accent);
+  --color-cyan-600: #4a6f9a;
+  --color-purple-600: #5d6b7c;
+}
+
+html.light {
+  color-scheme: light;
+
+  --color-strong: #0e2a4c;
+  --color-page: #f7f7f5;
+  --color-page-alt: #f0f0ed;
+  --color-nav: #ffffff;
+  --color-panel: #ffffff;
+  --color-hot: #ffffff;
+  --color-accent: #1b4b82;
+  --color-code-string: #85560f;
+  --color-code-done: #26734a;
+
+  --color-slate-100: #1f2328;
+  --color-slate-200: #2d3238;
+  --color-slate-300: #41474e;
+  --color-slate-400: #555c64;
+  --color-slate-500: #646b73;
+  --color-slate-600: #a9aaa5;
+  --color-slate-700: #cfcfca;
+  --color-slate-800: #e3e3df;
+  --color-slate-900: #ffffff;
+  --color-slate-950: #f0f0ed;
+
+  --color-blue-600: #143a68;
+  --color-blue-700: #1f5290;
+}
+
+/* Theme switch: only the circle from useTheme.js moves, without the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* group-live: hover on mouse devices, or "card is in the middle of the screen" on touch (v-touch-active adds .is-active) */
 @custom-variant group-live {
   @media (hover: hover) {
@@ -26,6 +114,11 @@
    Never target `div` broadly — that promotes every element to its
    own iOS compositing layer and causes rendering bugs.
    ============================================================ */
+html.light,
+.light .popup-panel {
+  --sb-rgb: 71 85 105;
+}
+
 html,
 .popup-panel {
   /* Thumb colour (slate-400), reused below at different strengths */
@@ -64,7 +157,7 @@ html,
 
   /* Arrow buttons — rounded chevrons (Chrome/Edge/Safari only; Firefox has
      no API for them). Images can't read CSS variables, so colours are fixed:
-     #64748b at rest, #e2e8f0 on hover (light, to show on the dark site). */
+     #64748b at rest, #94a3b8 on hover (shows on both themes). */
   &::-webkit-scrollbar-button:single-button {
     display: block;
     border-radius: 4px;
@@ -99,19 +192,19 @@ html,
   }
 
   &::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 5.5L4 3l2.5 2.5' fill='none' stroke='%23e2e8f0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 5.5L4 3l2.5 2.5' fill='none' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   &::-webkit-scrollbar-button:single-button:vertical:increment:hover {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 2.5L4 5l2.5-2.5' fill='none' stroke='%23e2e8f0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 2.5L4 5l2.5-2.5' fill='none' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   &::-webkit-scrollbar-button:single-button:horizontal:decrement:hover {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M5.5 1.5L3 4l2.5 2.5' fill='none' stroke='%23e2e8f0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M5.5 1.5L3 4l2.5 2.5' fill='none' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   &::-webkit-scrollbar-button:single-button:horizontal:increment:hover {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2.5 1.5L5 4 2.5 6.5' fill='none' stroke='%23e2e8f0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2.5 1.5L5 4 2.5 6.5' fill='none' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   &::-webkit-scrollbar-button:single-button:hover {
@@ -130,17 +223,56 @@ html,
   }
 }
 
+/* ============================================================
+   MOTION
+   ============================================================ */
+/* Menu links glide to their section instead of jumping, and stop below the fixed navbar */
+html {
+  scroll-padding-top: 64px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* v-spotlight: soft light under the mouse */
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--spot, var(--color-accent)) 7%, transparent),
+    transparent 70%
+  );
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Respect "reduce motion" in the visitor's system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Scroll Reveal — handled via inline styles in the directive */
 
-/* Touch devices: blur filters are the main cause of janky scrolling on phone GPUs.
-   Drop frosted-glass blur and hide the large decorative glows (they're barely visible anyway). */
+/* Touch devices: blur filters are the main cause of janky scrolling on phone GPUs. Drop frosted-glass blur there. */
 @media (hover: none) {
   [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-  }
-  [class*="blur-[1"] {
-    display: none !important;
   }
 }
 

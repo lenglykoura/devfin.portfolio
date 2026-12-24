@@ -18,7 +18,7 @@ const tools = [
 <template>
   <section
     id="tech-stack"
-    class="py-24 bg-[#050a14] relative overflow-hidden flex items-center justify-center"
+    class="py-24 bg-page relative overflow-hidden flex items-center justify-center"
   >
     <!-- Background Decor -->
     <div
@@ -40,7 +40,7 @@ const tools = [
           {{ t("techStack.badge") }}
         </span>
         <h2
-          class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4"
+          class="text-4xl md:text-5xl font-extrabold text-strong tracking-tight mb-4"
         >
           {{ t("techStack.title") }}
         </h2>
@@ -123,7 +123,7 @@ const tools = [
 
           <!-- Tooltip -->
           <div
-            class="absolute -bottom-8 bg-slate-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-slate-700"
+            class="absolute -bottom-8 bg-slate-800 text-strong text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-slate-700"
           >
             {{ tool.name }}
           </div>

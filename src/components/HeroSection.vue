@@ -1,6 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import CircuitLines from './CircuitLines.vue'
+import CountUp from './CountUp.vue'
+import HeroTerminal from './HeroTerminal.vue'
 
 const { t } = useI18n()
 const displayedText = ref('')
@@ -41,18 +44,22 @@ const startTypingLoop = () => {
 onMounted(() => {
   startTypingLoop()
 })
+
+// The terminal leans toward the mouse
+const tilt = ref('')
+const canTilt = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches
+const onTilt = (e) => {
+  if (!canTilt) return
+  const rect = e.currentTarget.getBoundingClientRect()
+  const x = (e.clientX - rect.left) / rect.width - 0.5
+  const y = (e.clientY - rect.top) / rect.height - 0.5
+  tilt.value = `perspective(1100px) rotateX(${-y * 7}deg) rotateY(${x * 9}deg)`
+}
 </script>
 
 <template>
-  <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#080c16] text-white">
-    <!-- Background grid -->
-    <div class="absolute inset-0 z-0 opacity-[0.07]"
-         style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 30px 30px;">
-    </div>
-    <!-- Ambient glows -->
-    <div class="absolute -top-20 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none"></div>
-    <div class="absolute bottom-0 -left-20 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[150px] pointer-events-none"></div>
-    <div class="absolute top-1/3 left-1/3 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none"></div>
+  <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-page text-strong">
+    <CircuitLines />
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
@@ -81,11 +88,11 @@ onMounted(() => {
           </p>
 
           <div class="flex flex-col sm:flex-row gap-4 mb-12">
-            <a href="#projects" class="group inline-flex justify-center items-center px-8 py-3.5 rounded-xl font-bold text-sm bg-blue-600 border border-blue-500 text-white hover:bg-blue-500 transition-all duration-300 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/40 hover:-translate-y-0.5">
+            <a href="#projects" class="group inline-flex justify-center items-center px-8 py-3.5 rounded-xl font-bold text-sm bg-blue-600 border border-blue-600 text-white hover:bg-blue-700 transition-all duration-300 hover:-translate-y-0.5">
               {{ t('hero.workBtn') }}
               <i class="fas fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
             </a>
-            <a href="#services" class="inline-flex justify-center items-center px-8 py-3.5 rounded-xl font-bold text-sm border border-slate-700 bg-slate-800/60 text-white hover:bg-slate-700 hover:border-slate-600 transition-all duration-300 hover:-translate-y-0.5">
+            <a href="#services" class="inline-flex justify-center items-center px-8 py-3.5 rounded-xl font-bold text-sm border border-slate-700 bg-slate-800/60 text-strong hover:bg-slate-700 hover:border-slate-600 transition-all duration-300 hover:-translate-y-0.5">
               {{ t('hero.serviceBtn') }}
             </a>
           </div>
@@ -93,14 +100,14 @@ onMounted(() => {
           <!-- Social Proof -->
           <div class="flex items-center gap-4">
             <div class="flex -space-x-3">
-              <div class="w-10 h-10 rounded-full border-2 border-[#080c16] bg-blue-600 flex items-center justify-center text-xs text-white font-bold">A</div>
-              <div class="w-10 h-10 rounded-full border-2 border-[#080c16] bg-cyan-600 flex items-center justify-center text-xs text-white font-bold">B</div>
-              <div class="w-10 h-10 rounded-full border-2 border-[#080c16] bg-purple-600 flex items-center justify-center text-xs text-white font-bold">C</div>
-              <div class="w-10 h-10 rounded-full border-2 border-[#080c16] bg-slate-800 flex items-center justify-center text-xs text-white font-bold">+</div>
+              <div class="w-10 h-10 rounded-full border-2 border-page bg-blue-600 flex items-center justify-center text-xs text-white font-bold">A</div>
+              <div class="w-10 h-10 rounded-full border-2 border-page bg-cyan-600 flex items-center justify-center text-xs text-white font-bold">B</div>
+              <div class="w-10 h-10 rounded-full border-2 border-page bg-purple-600 flex items-center justify-center text-xs text-white font-bold">C</div>
+              <div class="w-10 h-10 rounded-full border-2 border-page bg-slate-800 flex items-center justify-center text-xs text-strong font-bold">+</div>
             </div>
             <div class="text-sm">
               <div class="flex items-center gap-2">
-                <p class="font-bold text-white">{{ t('hero.socialProof.count') }}</p>
+                <p class="font-bold text-strong">{{ t('hero.socialProof.count') }}</p>
                 <span class="flex gap-0.5 text-amber-400 text-[10px]">
                   <i v-for="n in 5" :key="n" class="fas fa-star"></i>
                 </span>
@@ -113,15 +120,16 @@ onMounted(() => {
         </div>
 
         <!-- Right Content (Terminal) -->
-        <div class="relative" v-scroll-reveal="{ delay: 200 }">
-          <!-- Glow behind terminal -->
-          <div class="absolute -inset-6 rounded-3xl bg-gradient-to-br from-blue-600/20 via-cyan-500/5 to-purple-600/20 blur-3xl pointer-events-none"></div>
+        <div class="relative" v-scroll-reveal="{ delay: 200 }" @mousemove="onTilt" @mouseleave="tilt = ''">
 
-          <!-- Terminal window with gradient border -->
-          <div class="relative rounded-2xl p-px bg-gradient-to-br from-blue-500/40 via-slate-700/40 to-purple-500/40 shadow-2xl shadow-blue-900/30">
-            <div class="rounded-2xl overflow-hidden bg-[#0b1120]/95 backdrop-blur-sm">
+          <!-- Terminal window -->
+          <div
+            class="relative rounded-2xl border border-slate-700 transition-transform duration-300 ease-out"
+            :style="{ transform: tilt }"
+          >
+            <div class="rounded-2xl overflow-hidden bg-panel">
               <!-- Window Bar -->
-              <div class="bg-slate-900/80 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+              <div class="bg-slate-950/60 px-4 py-3 flex items-center justify-between border-b border-slate-800">
                 <div class="flex space-x-2">
                   <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
                   <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
@@ -132,51 +140,26 @@ onMounted(() => {
               </div>
 
               <!-- Terminal Content -->
-              <div class="p-6 font-mono text-sm leading-relaxed min-h-[320px] font-medium" style="font-family: 'Fira Code', monospace">
-                <div class="mb-4 text-slate-100">
-                  <span class="text-cyan-400">$</span> find solution <span class="text-purple-400">--type</span> <span class="text-amber-300">"smart-system"</span>
-                </div>
-                <div class="mb-4 text-slate-400">
-                  Analyzing requirements...<br />
-                  <span class="text-emerald-400"><i class="fas fa-check text-[10px] mr-1"></i>Optimization complete. System efficiency increased by 40%.</span>
-                </div>
-
-                <div class="mb-4 text-slate-100">
-                  <span class="text-cyan-400">$</span> deploy <span class="text-purple-400">--target</span> <span class="text-amber-300">"enterprise-cloud"</span>
-                </div>
-                <div class="mb-4 text-slate-400">
-                  Connecting to secure environment...<br />
-                  <span class="text-emerald-400"><i class="fas fa-check text-[10px] mr-1"></i>Deployment successful! Real solutions delivered.</span>
-                </div>
-
-                <div class="mb-2 text-slate-100">
-                  <span class="text-cyan-400">$</span> init-growth <span class="text-purple-400">--mode</span> <span class="text-amber-300">"scale"</span><span class="animate-pulse text-cyan-400">_</span>
-                </div>
-
-                <div class="mt-8 flex items-center gap-2 p-3 bg-blue-600/10 border border-blue-500/20 rounded-lg text-blue-300 text-xs">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Devfin Core Online.
-                </div>
-              </div>
+              <HeroTerminal />
             </div>
           </div>
 
           <!-- Floating stat cards -->
-          <div class="float-a hidden sm:flex absolute -top-6 -right-4 items-center gap-3 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 rounded-xl px-4 py-3 shadow-xl shadow-black/30">
-            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center">
-              <i class="fas fa-arrow-trend-up text-emerald-400 text-sm"></i>
+          <div class="float-a hidden sm:flex absolute -top-6 -right-4 items-center gap-3 bg-panel border border-slate-700 rounded-xl px-4 py-3">
+            <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+              <i class="fas fa-arrow-trend-up text-blue-400 text-sm"></i>
             </div>
             <div>
-              <p class="text-white font-bold text-sm leading-none">+40%</p>
+              <p class="text-strong font-bold text-sm leading-none"><CountUp value="+40%" /></p>
               <p class="text-slate-500 text-[11px] mt-1 font-mono">efficiency</p>
             </div>
           </div>
-          <div class="float-b hidden sm:flex absolute -bottom-6 -left-6 items-center gap-3 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 rounded-xl px-4 py-3 shadow-xl shadow-black/30">
+          <div class="float-b hidden sm:flex absolute -bottom-12 -left-6 items-center gap-3 bg-panel border border-slate-700 rounded-xl px-4 py-3">
             <div class="w-9 h-9 rounded-lg bg-blue-500/15 border border-blue-500/20 flex items-center justify-center">
               <i class="fas fa-shield-halved text-blue-400 text-sm"></i>
             </div>
             <div>
-              <p class="text-white font-bold text-sm leading-none">99.9%</p>
+              <p class="text-strong font-bold text-sm leading-none"><CountUp value="99.9%" /></p>
               <p class="text-slate-500 text-[11px] mt-1 font-mono">uptime</p>
             </div>
           </div>

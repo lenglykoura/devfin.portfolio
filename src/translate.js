@@ -7,7 +7,9 @@ export const messages = {
             work: 'Our Work',
             pricing: 'Pricing',
             team: 'Team',
-            contact: 'Contact Us'
+            contact: 'Contact Us',
+            themeLight: 'Switch to light theme',
+            themeDark: 'Switch to dark theme'
         },
         hero: {
             badge: 'Taking new clients',
@@ -228,18 +230,119 @@ export const messages = {
                 school: {
                     title: 'School Management System',
                     status: 'Live',
-                    desc: 'A complete school platform for student enrollment, class scheduling, grades, attendance tracking, and parent communication.',
-                    features: [
-                        'Student enrollment',
-                        'Class schedules',
-                        'Grades and report cards',
-                        'Attendance tracking',
-                        'Parent communication',
-                        'Teacher accounts'
+                    desc: 'A complete system for running a school, from enrollment to report cards. Built for schools with several branches that teach Khmer and English programs side by side.',
+                    flow: {
+                        title: 'One school day, from roll call to the parent’s phone',
+                        steps: [
+                            { title: 'Teacher takes attendance', detail: 'Morning and afternoon, marked present, late, permission or absent.' },
+                            { title: 'Office approves', detail: 'Staff check each subject. Once approved, teachers can no longer change it.' },
+                            { title: 'Parents are notified', detail: 'One message for each session goes to the parent app.' },
+                            { title: 'Everyone sees the result', detail: 'Dashboards and monthly reports update from the same record.' }
+                        ]
+                    },
+                    modules: [
+                        {
+                            title: 'Students & families',
+                            summary: 'Every student has one record, even when they change class, branch or program.',
+                            items: [
+                                { name: 'Student profiles', detail: 'Photo, personal details, enrollment and class history in one place' },
+                                { name: 'Duplicate check', detail: 'Warns you before the same student is registered twice' },
+                                { name: 'Several programs', detail: 'Enroll one student in both Khmer and English programs' },
+                                { name: 'Class transfers', detail: 'Move students between classes and keep their earlier scores' },
+                                { name: 'Families', detail: 'Link brothers and sisters to the same parents and guardians' },
+                                { name: 'Behavior records', detail: 'Note good or bad behavior and what the school did about it' }
+                            ]
+                        },
+                        {
+                            title: 'Attendance',
+                            summary: 'Teachers take roll in a few taps, and the office sees which classes are still missing.',
+                            items: [
+                                { name: 'Morning and afternoon', detail: 'Full-day classes take roll twice, and the system picks the session' },
+                                { name: 'Four statuses', detail: 'Present, late, permission and absent' },
+                                { name: 'Approval', detail: 'Staff review attendance before parents are told' },
+                                { name: 'Holidays respected', detail: 'Attendance is closed for classes that have the day off' }
+                            ],
+                            reportsTitle: 'Attendance reports',
+                            reports: [
+                                'Monthly summary',
+                                'Summary by subject',
+                                'Daily sheet by subject'
+                            ]
+                        },
+                        {
+                            title: 'Scores & report cards',
+                            summary: 'Teachers enter scores, and the system works out averages, ranks and ratings.',
+                            items: [
+                                { name: 'Score entry', detail: 'Homework, classwork and exams, with the rules set for each grade' },
+                                { name: 'Scan a score sheet', detail: 'Take a photo of the handwritten sheet and the scores fill in for the teacher to check' },
+                                { name: 'Deadlines and reminders', detail: 'Set a closing day and remind late teachers on Telegram' },
+                                { name: 'Report approval', detail: 'Parents see a report only after the school approves it' },
+                                { name: 'Teacher comments', detail: 'Write a recommendation for each student and read the parent’s reply' },
+                                { name: 'Your own design', detail: 'Set the logo, fonts and signatures, then print or export to Excel' }
+                            ],
+                            reportsTitle: 'Score reports',
+                            reports: [
+                                'Monthly',
+                                'Quarter',
+                                'Semester',
+                                'Yearly (English program)',
+                                'Student transcript',
+                                'Top 5 students',
+                                'Work habits'
+                            ]
+                        },
+                        {
+                            title: 'Schedule & calendar',
+                            summary: 'Timetables, holidays and meetings stay in one calendar.',
+                            items: [
+                                { name: 'Class timetables', detail: 'Build the week for each class, with a warning when lessons clash' },
+                                { name: 'Free teachers', detail: 'Find who has no class at a given time when you need a substitute' },
+                                { name: 'Study hours by branch', detail: 'Each branch sets its own start, break and finish times' },
+                                { name: 'Holidays and events', detail: 'Import Cambodian public holidays, or add your own by class' },
+                                { name: 'Meetings', detail: 'Invite teachers and see who will join, with replies from Telegram' }
+                            ]
+                        },
+                        {
+                            title: 'Teachers & classes',
+                            summary: 'Set up the school year once, then assign teachers, rooms and subjects.',
+                            items: [
+                                { name: 'Teacher profiles', detail: 'Their classes and subjects, across several branches if needed' },
+                                { name: 'Excel import', detail: 'Add many teachers at once, with login accounts created for them' },
+                                { name: 'QR login', detail: 'Teachers scan a one-time code to sign in without typing a password' },
+                                { name: 'Classes and rooms', detail: 'Set the grade, room, shift and class teacher for every class' },
+                                { name: 'Subjects and grading', detail: 'Set maximum scores and ratings, then copy them to other grades' }
+                            ]
+                        },
+                        {
+                            title: 'Parent app',
+                            summary: 'Parents follow their children from the phone instead of calling the school.',
+                            items: [
+                                { name: 'Attendance alerts', detail: 'Know whether the child arrived, for each session' },
+                                { name: 'Attendance history', detail: 'Look back at past days and months' },
+                                { name: 'Timetable', detail: 'See what the child studies each day' },
+                                { name: 'Leave requests', detail: 'Ask for permission from the app, and the school answers on Telegram' },
+                                { name: 'Report cards', detail: 'Open approved results by month, quarter or semester' },
+                                { name: 'Parent comments', detail: 'Reply to the teacher directly on the report' }
+                            ]
+                        },
+                        {
+                            title: 'Administration',
+                            summary: 'The school decides who can see and change each part of the system.',
+                            items: [
+                                { name: 'Several branches', detail: 'Manage every branch from one system' },
+                                { name: 'Roles and permissions', detail: 'Choose exactly what each role can view, add, edit or approve' },
+                                { name: 'Activity log', detail: 'See who changed what, and when' },
+                                { name: 'Login activity', detail: 'Check which staff, teachers and parents use the system' },
+                                { name: 'Problems and requests', detail: 'Users report a problem or ask for a feature inside the system' },
+                                { name: 'Khmer and English', detail: 'Switch language at any time, on a computer or phone' }
+                            ]
+                        }
                     ]
                 }
             }
         },
+        // Sample text inside the project pictures (ProjectScreen.vue)
+        signs: { loan: 'LOANS', hotel: 'HOTEL', pos: 'SHOP', school: 'SCHOOL' },
         pricing: {
             badge: 'Pricing',
             title: 'Clear, Simple Pricing',
@@ -386,7 +489,9 @@ export const messages = {
             work: 'ការងាររបស់យើង',
             pricing: 'តម្លៃសេវា',
             team: 'ក្រុមការងារ',
-            contact: 'ទាក់ទងយើង'
+            contact: 'ទាក់ទងយើង',
+            themeLight: 'ប្ដូរទៅផ្ទៃភ្លឺ',
+            themeDark: 'ប្ដូរទៅផ្ទៃងងឹត'
         },
         hero: {
             badge: 'ទទួលអតិថិជនថ្មី',
@@ -607,18 +712,119 @@ export const messages = {
                 school: {
                     title: 'ប្រព័ន្ធគ្រប់គ្រងសាលារៀន',
                     status: 'កំពុងដំណើរការ',
-                    desc: 'ប្រព័ន្ធគ្រប់គ្រងសាលារៀនពេញលេញ៖ ចុះឈ្មោះសិស្ស កាលវិភាគថ្នាក់ ពិន្ទុ តាមដានវត្តមាន និងទំនាក់ទំនងមាតាបិតា។',
-                    features: [
-                        'ចុះឈ្មោះសិស្ស',
-                        'កាលវិភាគថ្នាក់',
-                        'ពិន្ទុ និងព្រឹត្តិបត្រ',
-                        'តាមដានវត្តមាន',
-                        'ទំនាក់ទំនងមាតាបិតា',
-                        'គណនីគ្រូបង្រៀន'
+                    desc: 'ប្រព័ន្ធគ្រប់គ្រងសាលារៀនពេញលេញ ចាប់ពីការចុះឈ្មោះ រហូតដល់ព្រឹត្តិបត្រពិន្ទុ។ សម្រាប់សាលាដែលមានច្រើនសាខា និងបង្រៀនទាំងកម្មវិធីខ្មែរ និងអង់គ្លេស។',
+                    flow: {
+                        title: 'មួយថ្ងៃនៅសាលា ពីការស្រង់វត្តមាន ដល់ទូរស័ព្ទអាណាព្យាបាល',
+                        steps: [
+                            { title: 'គ្រូស្រង់វត្តមាន', detail: 'ពេលព្រឹក និងរសៀល៖ មក យឺត មានច្បាប់ ឬអវត្តមាន។' },
+                            { title: 'ការិយាល័យអនុម័ត', detail: 'បុគ្គលិកពិនិត្យតាមមុខវិជ្ជា។ ក្រោយអនុម័ត គ្រូមិនអាចកែបានទៀតទេ។' },
+                            { title: 'ជូនដំណឹងអាណាព្យាបាល', detail: 'ផ្ញើសារមួយក្នុងមួយវេន ទៅកម្មវិធីទូរស័ព្ទ។' },
+                            { title: 'មើលលទ្ធផលទាំងអស់គ្នា', detail: 'ផ្ទាំងព័ត៌មាន និងរបាយការណ៍ប្រចាំខែ ប្រើទិន្នន័យតែមួយ។' }
+                        ]
+                    },
+                    modules: [
+                        {
+                            title: 'សិស្ស និងគ្រួសារ',
+                            summary: 'សិស្សម្នាក់មានប្រវត្តិរូបតែមួយ ទោះប្ដូរថ្នាក់ សាខា ឬកម្មវិធីសិក្សា។',
+                            items: [
+                                { name: 'ប្រវត្តិរូបសិស្ស', detail: 'រូបថត ព័ត៌មានផ្ទាល់ខ្លួន ការចុះឈ្មោះ និងប្រវត្តិថ្នាក់ នៅកន្លែងតែមួយ' },
+                                { name: 'ពិនិត្យឈ្មោះស្ទួន', detail: 'ជូនដំណឹងមុនពេលចុះឈ្មោះសិស្សដដែលពីរដង' },
+                                { name: 'រៀនច្រើនកម្មវិធី', detail: 'សិស្សម្នាក់អាចរៀនទាំងកម្មវិធីខ្មែរ និងអង់គ្លេស' },
+                                { name: 'ផ្ទេរថ្នាក់', detail: 'ផ្ទេរសិស្សទៅថ្នាក់ផ្សេង ដោយរក្សាពិន្ទុចាស់' },
+                                { name: 'គ្រួសារសិស្ស', detail: 'ភ្ជាប់បងប្អូនទៅមាតាបិតា ឬអាណាព្យាបាលតែមួយ' },
+                                { name: 'ឥរិយាបថ', detail: 'កត់ត្រាឥរិយាបថល្អ ឬមិនល្អ និងវិធានការរបស់សាលា' }
+                            ]
+                        },
+                        {
+                            title: 'វត្តមាន',
+                            summary: 'គ្រូស្រង់វត្តមានបានរហ័ស ហើយការិយាល័យដឹងថាថ្នាក់ណាមិនទាន់ស្រង់។',
+                            items: [
+                                { name: 'ព្រឹក និងរសៀល', detail: 'ថ្នាក់ពេញមួយថ្ងៃស្រង់ពីរដង ប្រព័ន្ធជ្រើសវេនឱ្យដោយស្វ័យប្រវត្តិ' },
+                                { name: 'ស្ថានភាព ៤ ប្រភេទ', detail: 'មក យឺត មានច្បាប់ និងអវត្តមាន' },
+                                { name: 'ការអនុម័ត', detail: 'បុគ្គលិកពិនិត្យវត្តមាន មុនជូនដំណឹងទៅអាណាព្យាបាល' },
+                                { name: 'ថ្ងៃឈប់សម្រាក', detail: 'បិទការស្រង់វត្តមាន សម្រាប់ថ្នាក់ដែលឈប់រៀននៅថ្ងៃនោះ' }
+                            ],
+                            reportsTitle: 'របាយការណ៍វត្តមាន',
+                            reports: [
+                                'សង្ខេបប្រចាំខែ',
+                                'សង្ខេបតាមមុខវិជ្ជា',
+                                'ប្រចាំថ្ងៃតាមមុខវិជ្ជា'
+                            ]
+                        },
+                        {
+                            title: 'ពិន្ទុ និងព្រឹត្តិបត្រ',
+                            summary: 'គ្រូបញ្ចូលពិន្ទុ ប្រព័ន្ធគណនាមធ្យមភាគ ចំណាត់ថ្នាក់ និងនិទ្ទេស។',
+                            items: [
+                                { name: 'បញ្ចូលពិន្ទុ', detail: 'កិច្ចការផ្ទះ កិច្ចការក្នុងថ្នាក់ និងប្រឡង តាមលក្ខខណ្ឌនៃកម្រិតនីមួយៗ' },
+                                { name: 'ស្កេនសន្លឹកពិន្ទុ', detail: 'ថតរូបសន្លឹកពិន្ទុសរសេរដៃ ពិន្ទុបញ្ចូលឱ្យ រួចគ្រូពិនិត្យឡើងវិញ' },
+                                { name: 'ថ្ងៃផុតកំណត់ និងការរំលឹក', detail: 'កំណត់ថ្ងៃបិទ និងរំលឹកគ្រូដែលមិនទាន់បញ្ចូល តាម Telegram' },
+                                { name: 'អនុម័តរបាយការណ៍', detail: 'អាណាព្យាបាលឃើញរបាយការណ៍ តែក្រោយសាលាអនុម័ត' },
+                                { name: 'អនុសាសន៍របស់គ្រូ', detail: 'សរសេរអនុសាសន៍ជូនសិស្សម្នាក់ៗ និងអានមតិរបស់មាតាបិតា' },
+                                { name: 'រចនាតាមសាលា', detail: 'កំណត់ឡូហ្គោ អក្សរ និងហត្ថលេខា រួចបោះពុម្ព ឬទាញយកជា Excel' }
+                            ],
+                            reportsTitle: 'របាយការណ៍ពិន្ទុ',
+                            reports: [
+                                'ប្រចាំខែ',
+                                'ប្រចាំត្រីមាស',
+                                'ប្រចាំឆមាស',
+                                'ប្រចាំឆ្នាំ (កម្មវិធីអង់គ្លេស)',
+                                'ព្រឹត្តិបត្រពិន្ទុ',
+                                'សិស្សពូកែ ៥ នាក់',
+                                'ទម្លាប់ការងារ'
+                            ]
+                        },
+                        {
+                            title: 'កាលវិភាគ និងប្រតិទិន',
+                            summary: 'កាលវិភាគ ថ្ងៃឈប់សម្រាក និងការប្រជុំ នៅកន្លែងតែមួយ។',
+                            items: [
+                                { name: 'កាលវិភាគថ្នាក់', detail: 'រៀបចំកាលវិភាគប្រចាំសប្ដាហ៍ និងជូនដំណឹងពេលម៉ោងជាន់គ្នា' },
+                                { name: 'គ្រូទំនេរ', detail: 'រកគ្រូដែលទំនេរនៅម៉ោងណាមួយ ពេលត្រូវការគ្រូជំនួស' },
+                                { name: 'ម៉ោងសិក្សាតាមសាខា', detail: 'សាខានីមួយៗកំណត់ម៉ោងចូល ម៉ោងសម្រាក និងម៉ោងចេញ' },
+                                { name: 'ថ្ងៃឈប់សម្រាក និងព្រឹត្តិការណ៍', detail: 'នាំចូលថ្ងៃឈប់សម្រាកជាតិកម្ពុជា ឬបន្ថែមដោយខ្លួនឯងតាមថ្នាក់' },
+                                { name: 'ការប្រជុំ', detail: 'អញ្ជើញគ្រូ និងដឹងថាអ្នកណាចូលរួម តាមការឆ្លើយតបក្នុង Telegram' }
+                            ]
+                        },
+                        {
+                            title: 'គ្រូ និងថ្នាក់រៀន',
+                            summary: 'រៀបចំឆ្នាំសិក្សាម្ដង រួចចាត់គ្រូ បន្ទប់ និងមុខវិជ្ជា។',
+                            items: [
+                                { name: 'ប្រវត្តិរូបគ្រូ', detail: 'ថ្នាក់ និងមុខវិជ្ជាដែលបង្រៀន ទោះនៅច្រើនសាខា' },
+                                { name: 'នាំចូលពី Excel', detail: 'បន្ថែមគ្រូច្រើននាក់ក្នុងពេលតែមួយ ព្រមទាំងបង្កើតគណនីឱ្យ' },
+                                { name: 'ចូលដោយ QR', detail: 'គ្រូស្កេន QR ដែលប្រើបានម្ដង ដើម្បីចូល ដោយមិនបាច់វាយពាក្យសម្ងាត់' },
+                                { name: 'ថ្នាក់ និងបន្ទប់', detail: 'កំណត់កម្រិត បន្ទប់ វេន និងគ្រូបន្ទុកថ្នាក់' },
+                                { name: 'មុខវិជ្ជា និងការដាក់ពិន្ទុ', detail: 'កំណត់ពិន្ទុអតិបរមា និងនិទ្ទេស រួចចម្លងទៅកម្រិតផ្សេង' }
+                            ]
+                        },
+                        {
+                            title: 'កម្មវិធីអាណាព្យាបាល',
+                            summary: 'អាណាព្យាបាលតាមដានកូនតាមទូរស័ព្ទ ដោយមិនបាច់ហៅទៅសាលា។',
+                            items: [
+                                { name: 'ដំណឹងវត្តមាន', detail: 'ដឹងថាកូនបានមកដល់សាលា ក្នុងវេននីមួយៗ' },
+                                { name: 'ប្រវត្តិវត្តមាន', detail: 'មើលវត្តមានថ្ងៃមុនៗ និងខែមុនៗ' },
+                                { name: 'កាលវិភាគ', detail: 'មើលមុខវិជ្ជាដែលកូនរៀនរាល់ថ្ងៃ' },
+                                { name: 'សុំច្បាប់', detail: 'សុំច្បាប់ក្នុងកម្មវិធី ហើយសាលាឆ្លើយតបតាម Telegram' },
+                                { name: 'ព្រឹត្តិបត្រពិន្ទុ', detail: 'មើលលទ្ធផលដែលបានអនុម័ត តាមខែ ត្រីមាស ឬឆមាស' },
+                                { name: 'មតិរបស់មាតាបិតា', detail: 'ឆ្លើយតបទៅគ្រូ ផ្ទាល់លើរបាយការណ៍' }
+                            ]
+                        },
+                        {
+                            title: 'ការគ្រប់គ្រងប្រព័ន្ធ',
+                            summary: 'សាលាកំណត់ថាអ្នកណាអាចមើល ឬកែផ្នែកណាមួយនៃប្រព័ន្ធ។',
+                            items: [
+                                { name: 'ច្រើនសាខា', detail: 'គ្រប់គ្រងគ្រប់សាខា ក្នុងប្រព័ន្ធតែមួយ' },
+                                { name: 'តួនាទី និងសិទ្ធិ', detail: 'កំណត់សិទ្ធិមើល បន្ថែម កែ ឬអនុម័ត តាមតួនាទីនីមួយៗ' },
+                                { name: 'កំណត់ត្រាសកម្មភាព', detail: 'ដឹងថាអ្នកណាកែអ្វី និងនៅពេលណា' },
+                                { name: 'សកម្មភាពចូលប្រើ', detail: 'ពិនិត្យថាបុគ្គលិក គ្រូ និងអាណាព្យាបាលណាខ្លះប្រើប្រព័ន្ធ' },
+                                { name: 'បញ្ហា និងសំណើ', detail: 'អ្នកប្រើរាយការណ៍បញ្ហា ឬស្នើមុខងារថ្មី ក្នុងប្រព័ន្ធផ្ទាល់' },
+                                { name: 'ខ្មែរ និងអង់គ្លេស', detail: 'ប្ដូរភាសាបានគ្រប់ពេល លើកុំព្យូទ័រ ឬទូរស័ព្ទ' }
+                            ]
+                        }
                     ]
                 }
             }
         },
+        // Sample text inside the project pictures (ProjectScreen.vue)
+        signs: { loan: 'ប្រាក់កម្ចី', hotel: 'សណ្ឋាគារ', pos: 'ហាងលក់ទំនិញ', school: 'សាលារៀន' },
         pricing: {
             badge: 'តម្លៃសេវា',
             title: 'តម្លៃច្បាស់លាស់',

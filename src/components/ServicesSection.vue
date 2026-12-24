@@ -1,8 +1,10 @@
 <script setup>
 import { computed, ref, watch, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
+import { useTheme } from "../composables/useTheme";
 
 const { t, tm, rt } = useI18n();
+const { accent } = useTheme();
 const features = (key) => {
   const list = tm(`services.items.${key}.features`);
   return Array.isArray(list) ? list.map((el) => rt(el)) : [];
@@ -14,8 +16,7 @@ const services = computed(() => [
     description: t("services.items.web.desc"),
     features: features("web"),
     icon: "fa-laptop-code",
-    color: "#38bdf8", // Sky Blue
-    gradient: "from-sky-500/20 via-sky-400/5 to-transparent",
+    color: accent.value, // Sky Blue
     glowColor: "sky",
     delay: 0,
   },
@@ -24,8 +25,7 @@ const services = computed(() => [
     description: t("services.items.mobile.desc"),
     features: features("mobile"),
     icon: "fa-mobile-screen",
-    color: "#c084fc", // Purple
-    gradient: "from-purple-500/20 via-purple-400/5 to-transparent",
+    color: accent.value, // Purple
     glowColor: "purple",
     delay: 150,
   },
@@ -34,8 +34,7 @@ const services = computed(() => [
     description: t("services.items.db.desc"),
     features: features("db"),
     icon: "fa-server",
-    color: "#2dd4bf", // Teal
-    gradient: "from-teal-500/20 via-teal-400/5 to-transparent",
+    color: accent.value, // Teal
     glowColor: "teal",
     delay: 300,
   },
@@ -64,27 +63,9 @@ onUnmounted(() => {
   <!-- Services Section -->
   <section
     id="services"
-    class="py-28 bg-[#0b1120] relative overflow-hidden border-t border-slate-800/60"
+    class="py-28 bg-page-alt relative overflow-hidden border-t border-slate-800/60"
   >
-    <!-- Background grid pattern -->
-    <div
-      class="absolute inset-0 z-0 opacity-[0.07]"
-      style="
-        background-image: radial-gradient(#38bdf8 1px, transparent 1px);
-        background-size: 32px 32px;
-      "
-    ></div>
 
-    <!-- Decorative Background Glows -->
-    <div
-      class="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-sky-600/8 blur-[140px] pointer-events-none"
-    ></div>
-    <div
-      class="absolute -bottom-40 -right-40 w-[500px] h-[500px] rounded-full bg-purple-500/8 blur-[140px] pointer-events-none"
-    ></div>
-    <div
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-teal-500/5 blur-[180px] pointer-events-none"
-    ></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Section Header -->
@@ -96,7 +77,7 @@ onUnmounted(() => {
           {{ t("services.badge") }}
         </span>
         <h2
-          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight"
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-strong tracking-tight"
         >
           {{ t("services.title") }}
         </h2>
@@ -121,38 +102,23 @@ onUnmounted(() => {
           @click="open(service)"
           @keydown.enter.space.prevent="open(service)"
         >
-          <!-- Animated border glow on hover -->
-          <div
-            class="absolute -inset-[1px] rounded-3xl opacity-0 group-live:opacity-100 transition-opacity duration-500 blur-[1px]"
-            :style="`background: linear-gradient(135deg, ${service.color}30, transparent 50%, ${service.color}15)`"
-          ></div>
 
           <!-- Card -->
           <div
-            class="relative bg-slate-900/80 backdrop-blur-sm p-8 lg:p-10 rounded-3xl border border-slate-800/80 shadow-xl shadow-black/20 group-live:shadow-2xl transition-all duration-500 group-live:-translate-y-2 h-full flex flex-col overflow-hidden"
+            v-spotlight="service.color"
+            class="relative bg-slate-900/80 backdrop-blur-sm p-8 lg:p-10 rounded-3xl border border-slate-800/80 transition-all duration-500 group-live:-translate-y-2 h-full flex flex-col overflow-hidden"
           >
-            <!-- Gradient overlay on hover -->
-            <div
-              class="absolute inset-0 bg-gradient-to-br opacity-0 group-live:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none"
-              :class="service.gradient"
-            ></div>
 
             <!-- Content -->
             <div class="relative z-10 flex flex-col h-full">
               <!-- Icon Container -->
               <div
-                class="w-14 h-14 rounded-2xl flex items-center justify-center mb-8 border shadow-lg group-live:scale-110 group-live:shadow-xl transition-all duration-500 relative overflow-hidden"
+                class="w-14 h-14 rounded-2xl flex items-center justify-center mb-8 border group-live:scale-110 transition-all duration-500 relative overflow-hidden"
                 :style="`
                   border-color: ${service.color}25;
-                  background: linear-gradient(135deg, ${service.color}10, transparent);
+                  background: ${service.color}14;
                 `"
               >
-                <!-- Inner glow on hover -->
-                <div
-                  class="absolute inset-0 rounded-2xl opacity-0 group-live:opacity-30 transition-opacity duration-500"
-                  :style="`background: radial-gradient(circle, ${service.color}40, transparent 70%)`"
-                ></div>
-
                 <!-- The Icon -->
                 <i
                   class="fas text-2xl transition-all duration-500 group-live:scale-110"
@@ -162,7 +128,7 @@ onUnmounted(() => {
               </div>
 
               <h3
-                class="text-xl lg:text-2xl font-bold text-white mb-3 transition-colors duration-300"
+                class="text-xl lg:text-2xl font-bold text-strong mb-3 transition-colors duration-300"
                 :style="`--hover-color: ${service.color}`"
               >
                 {{ service.title }}
@@ -199,13 +165,6 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-
-      <!-- Bottom decoration: subtle horizontal line -->
-      <div class="flex justify-center mt-16">
-        <div
-          class="w-20 h-1 rounded-full bg-gradient-to-r from-sky-500/40 via-purple-500/40 to-teal-500/40"
-        ></div>
-      </div>
     </div>
 
     <!-- "Learn more" popup -->
@@ -219,16 +178,16 @@ onUnmounted(() => {
           :aria-label="selected.title"
         >
           <!-- Backdrop -->
-          <div class="absolute inset-0 bg-slate-950/80" @click="close"></div>
+          <div class="theme-dark absolute inset-0 bg-slate-950/80" @click="close"></div>
 
           <!-- Panel -->
           <div
-            class="popup-panel relative w-full sm:max-w-xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-[#0f172a] border shadow-2xl p-6 sm:p-8"
+            class="popup-panel relative w-full sm:max-w-xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-panel border shadow-2xl p-6 sm:p-8"
             :style="`border-color: ${selected.color}40`"
           >
             <button
               type="button"
-              class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 text-white flex items-center justify-center hover:bg-slate-700 transition-colors"
+              class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 text-strong flex items-center justify-center hover:bg-slate-700 transition-colors"
               :aria-label="t('services.close')"
               @click="close"
             >
@@ -242,7 +201,7 @@ onUnmounted(() => {
             >
               <i class="fas text-2xl" :class="selected.icon" :style="`color: ${selected.color}`"></i>
             </div>
-            <h3 class="text-2xl sm:text-3xl font-bold text-white pr-12">{{ selected.title }}</h3>
+            <h3 class="text-2xl sm:text-3xl font-bold text-strong pr-12">{{ selected.title }}</h3>
             <p class="mt-3 text-slate-300 leading-relaxed">{{ selected.description }}</p>
 
             <!-- What's included -->
@@ -269,7 +228,7 @@ onUnmounted(() => {
             <!-- CTA -->
             <a
               href="#pricing"
-              class="group/btn mt-8 flex w-full items-center justify-center py-3.5 rounded-xl font-bold text-sm text-white bg-blue-600 border border-blue-500 hover:bg-blue-500 shadow-lg shadow-blue-600/25 transition-all duration-300"
+              class="group/btn mt-8 flex w-full items-center justify-center py-3.5 rounded-xl font-bold text-sm text-white bg-blue-600 border border-blue-600 hover:bg-blue-700 transition-all duration-300"
               @click="close"
             >
               {{ t("services.seePricing") }}

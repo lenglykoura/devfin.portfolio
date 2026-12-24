@@ -1,8 +1,12 @@
 <script setup>
 import { computed, ref, watch, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
+import { useTheme } from "../composables/useTheme";
+import ProjectModules from "./ProjectModules.vue";
+import ProjectScreen from "./ProjectScreen.vue";
 
 const { t, tm, rt } = useI18n();
+const { accent } = useTheme();
 const features = (key) => {
   const list = tm(`projects.items.${key}.features`);
   return Array.isArray(list) ? list.map((el) => rt(el)) : [];
@@ -28,48 +32,94 @@ const groups = (key) => {
   });
 };
 
+// Detailed systems: a tab per module, plus the steps of a typical day
+const MODULE_ICONS = {
+  school: [
+    "fa-user-graduate",
+    "fa-clipboard-check",
+    "fa-award",
+    "fa-calendar-days",
+    "fa-chalkboard-user",
+    "fa-mobile-screen",
+    "fa-shield-halved",
+  ],
+};
+const modules = (key) => {
+  const raw = tm(`projects.items.${key}.modules`);
+  if (!Array.isArray(raw)) return [];
+  return raw.map((m, mi) => {
+    const base = `projects.items.${key}.modules.${mi}`;
+    return {
+      icon: MODULE_ICONS[key]?.[mi] || "fa-layer-group",
+      title: t(`${base}.title`),
+      summary: t(`${base}.summary`),
+      items: m.items.map((_, i) => ({
+        name: t(`${base}.items.${i}.name`),
+        detail: t(`${base}.items.${i}.detail`),
+      })),
+      reportsTitle: m.reports ? t(`${base}.reportsTitle`) : "",
+      reports: (m.reports || []).map((_, i) => t(`${base}.reports.${i}`)),
+    };
+  });
+};
+const flow = (key) => {
+  const base = `projects.items.${key}.flow`;
+  return {
+    title: t(`${base}.title`),
+    steps: tm(`${base}.steps`).map((_, i) => ({
+      title: t(`${base}.steps.${i}.title`),
+      detail: t(`${base}.steps.${i}.detail`),
+    })),
+  };
+};
+
 const projects = computed(() => [
   {
+    screen: "loan",
     title: t("projects.items.loan.title"),
     status: t("projects.items.loan.status"),
     description: t("projects.items.loan.desc"),
     groups: groups("loan"),
     image:
       "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800",
-    accentColor: "#38bdf8",
+    accentColor: accent.value,
     techStack: ["Vue.js", "Laravel", "MySQL"],
     delay: 0,
   },
   {
+    screen: "hotel",
     title: t("projects.items.hotel.title"),
     status: t("projects.items.hotel.status"),
     description: t("projects.items.hotel.desc"),
     features: features("hotel"),
     image:
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
-    accentColor: "#c084fc",
+    accentColor: accent.value,
     techStack: ["Vue.js", "Laravel", "MySQL"],
     delay: 150,
   },
   {
+    screen: "pos",
     title: t("projects.items.pos.title"),
     status: t("projects.items.pos.status"),
     description: t("projects.items.pos.desc"),
     features: features("pos"),
     image:
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800",
-    accentColor: "#2dd4bf",
+    accentColor: accent.value,
     techStack: [".NET Core", "C#", "SQL Server"],
     delay: 300,
   },
   {
+    screen: "school",
     title: t("projects.items.school.title"),
     status: t("projects.items.school.status"),
     description: t("projects.items.school.desc"),
-    features: features("school"),
+    modules: modules("school"),
+    flow: flow("school"),
     image:
-      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800",
-    accentColor: "#34d399",
+      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=1200",
+    accentColor: accent.value,
     techStack: ["Vue.js", "Laravel", "MySQL"],
     delay: 450,
   },
@@ -97,24 +147,9 @@ onUnmounted(() => {
 <template>
   <section
     id="projects"
-    class="py-28 bg-[#0b1120] relative overflow-hidden border-t border-slate-800/60"
+    class="py-28 bg-page-alt relative overflow-hidden border-t border-slate-800/60"
   >
-    <!-- Background grid -->
-    <div
-      class="absolute inset-0 z-0 opacity-[0.07]"
-      style="
-        background-image: radial-gradient(#1e293b 1px, transparent 1px);
-        background-size: 30px 30px;
-      "
-    ></div>
 
-    <!-- Ambient Glows -->
-    <div
-      class="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"
-    ></div>
-    <div
-      class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[150px] pointer-events-none"
-    ></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Header -->
@@ -126,7 +161,7 @@ onUnmounted(() => {
           {{ t("projects.badge") }}
         </span>
         <h2
-          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight"
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-strong tracking-tight"
         >
           {{ t("projects.title") }}
         </h2>
@@ -153,37 +188,22 @@ onUnmounted(() => {
           @click="open(project)"
           @keydown.enter.space.prevent="open(project)"
         >
-          <!-- Hover glow in the project's color -->
-          <div
-            class="absolute -inset-3 rounded-3xl blur-2xl opacity-0 group-live:opacity-100 transition-opacity duration-500 pointer-events-none"
-            :style="`background: radial-gradient(circle at 50% 30%, ${project.accentColor}22, transparent 70%)`"
-          ></div>
 
           <div
-            class="relative h-[440px] rounded-2xl overflow-hidden border border-slate-800 group-live:border-(--accent-soft) shadow-xl shadow-black/20 group-live:shadow-2xl transition-all duration-500 group-live:-translate-y-1.5 bg-slate-900"
+            class="relative flex md:h-[520px] flex-col rounded-2xl overflow-hidden border border-slate-800 group-live:border-(--accent-soft) transition-all duration-500 group-live:-translate-y-1.5 bg-slate-900"
           >
-            <!-- Photo fills the card -->
-            <img
-              :src="project.image"
-              :alt="project.title"
-              loading="lazy"
-              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-live:scale-110"
-            />
-
-            <!-- Readability gradient (navy, not black) -->
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-[#0b1426]/95 from-10% via-[#0b1426]/50 via-45% to-[#0b1426]/10"
-            ></div>
-            <!-- Color tint on hover -->
-            <div
-              class="absolute inset-0 opacity-0 group-live:opacity-100 transition-opacity duration-500"
-              :style="`background: linear-gradient(to top, ${project.accentColor}26, transparent 60%)`"
-            ></div>
+            <!-- Picture of the place the system is for: zooms a little on hover -->
+            <div class="relative aspect-[27/19] overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
+              <ProjectScreen
+                :type="project.screen"
+                class="transition-transform duration-700 ease-out group-live:scale-105"
+              />
+            </div>
 
             <!-- Status -->
-            <div class="absolute top-5 right-5">
+            <div class="absolute top-3 right-3 md:top-5 md:right-5">
               <span
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider backdrop-blur-md bg-slate-950/50 border border-white/10 text-white"
+                class="theme-dark inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/70 border border-white/10 text-white"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {{ project.status }}
@@ -191,10 +211,10 @@ onUnmounted(() => {
             </div>
 
             <!-- Bottom content -->
-            <div class="absolute inset-x-0 bottom-0 p-6 lg:p-8">
+            <div class="relative p-6 lg:p-8 lg:pt-6">
               <div class="transition-transform duration-500 ease-out group-live:-translate-y-1">
                 <h3
-                  class="text-2xl lg:text-3xl font-bold text-white drop-shadow-lg group-live:text-(--accent) transition-colors duration-300"
+                  class="text-2xl lg:text-3xl font-bold text-strong group-live:text-(--accent) transition-colors duration-300"
                 >
                   {{ project.title }}
                 </h3>
@@ -213,7 +233,7 @@ onUnmounted(() => {
                   <span
                     v-for="tech in project.techStack"
                     :key="tech"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-md bg-slate-950/50 text-slate-200 border border-white/10"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold backdrop-blur-md bg-slate-950/50 text-slate-200 border border-strong/10"
                   >
                     <span class="w-1.5 h-1.5 rounded-full" :style="`background: ${project.accentColor}`"></span>
                     {{ tech }}
@@ -222,7 +242,7 @@ onUnmounted(() => {
 
                 <!-- Click hint -->
                 <span
-                  class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-white/80 group-live:text-(--accent) transition-colors duration-300"
+                  class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-strong/80 group-live:text-(--accent) transition-colors duration-300"
                 >
                   {{ t("projects.viewFeatures") }}
                   <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-live:translate-x-1"></i>
@@ -245,28 +265,30 @@ onUnmounted(() => {
           :aria-label="selected.title"
         >
           <!-- Backdrop -->
-          <div class="absolute inset-0 bg-slate-950/80" @click="close"></div>
+          <div class="theme-dark absolute inset-0 bg-slate-950/80" @click="close"></div>
 
           <!-- Panel -->
           <div
-            class="popup-panel relative w-full max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-[#0f172a] border shadow-2xl"
-            :class="selected.groups?.length ? 'sm:max-w-3xl' : 'sm:max-w-2xl'"
+            class="popup-panel relative w-full max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-panel border shadow-2xl"
+            :class="
+              selected.modules?.length ? 'sm:max-w-5xl' : selected.groups?.length ? 'sm:max-w-3xl' : 'sm:max-w-2xl'
+            "
             :style="`border-color: ${selected.accentColor}40`"
           >
             <!-- Header image -->
             <div class="relative h-44 sm:h-52">
               <img :src="selected.image" :alt="selected.title" class="absolute inset-0 w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/40 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent"></div>
               <button
                 type="button"
-                class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-950/70 border border-white/10 text-white flex items-center justify-center hover:bg-slate-800 transition-colors"
+                class="theme-dark absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-950/70 border border-white/10 text-white flex items-center justify-center hover:bg-slate-800 transition-colors"
                 :aria-label="t('projects.close')"
                 @click="close"
               >
                 <i class="fas fa-xmark"></i>
               </button>
               <span
-                class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/70 border border-white/10 text-white"
+                class="theme-dark absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/70 border border-white/10 text-white"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {{ selected.status }}
@@ -277,15 +299,23 @@ onUnmounted(() => {
               <h3 class="text-2xl sm:text-3xl font-bold" :style="`color: ${selected.accentColor}`">
                 {{ selected.title }}
               </h3>
-              <p class="mt-3 text-slate-300 leading-relaxed">{{ selected.description }}</p>
+              <p class="mt-3 max-w-3xl text-slate-300 leading-relaxed">{{ selected.description }}</p>
+
+              <!-- Detailed system (e.g. school) -->
+              <ProjectModules
+                v-if="selected.modules?.length"
+                :modules="selected.modules"
+                :flow="selected.flow"
+                :accent-color="selected.accentColor"
+              />
 
               <!-- Features -->
-              <h4 class="mt-8 mb-4 text-xs font-bold uppercase tracking-widest text-slate-500">
+              <h4 v-else class="mt-8 mb-4 text-xs font-bold uppercase tracking-widest text-slate-500">
                 {{ t("projects.featuresTitle") }}
               </h4>
 
               <!-- Sectioned features (e.g. loan system) -->
-              <div v-if="selected.groups?.length" class="space-y-5">
+              <div v-if="!selected.modules?.length && selected.groups?.length" class="space-y-5">
                 <section
                   v-for="(group, gi) in selected.groups"
                   :key="group.title"
@@ -299,7 +329,7 @@ onUnmounted(() => {
                     >
                       <i class="fas text-sm" :class="group.icon" :style="`color: ${selected.accentColor}`"></i>
                     </span>
-                    <h5 class="text-base font-bold text-white">
+                    <h5 class="text-base font-bold text-strong">
                       <span :style="`color: ${selected.accentColor}`">{{ gi + 1 }}.</span>
                       {{ group.title }}
                     </h5>
@@ -309,7 +339,7 @@ onUnmounted(() => {
                     <li v-for="item in group.items" :key="item.name" class="flex items-start gap-3 text-sm">
                       <i class="fas fa-check text-[10px] mt-1.5 shrink-0" :style="`color: ${selected.accentColor}`"></i>
                       <span class="text-slate-300">
-                        <span class="font-semibold text-white">{{ item.name }}:</span>
+                        <span class="font-semibold text-strong">{{ item.name }}:</span>
                         {{ item.detail }}
                       </span>
                     </li>
@@ -335,7 +365,7 @@ onUnmounted(() => {
               </div>
 
               <!-- Simple feature list -->
-              <ul v-else class="grid sm:grid-cols-2 gap-3">
+              <ul v-else-if="!selected.modules?.length" class="grid sm:grid-cols-2 gap-3">
                 <li
                   v-for="(feature, i) in selected.features"
                   :key="feature"

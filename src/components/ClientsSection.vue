@@ -1,8 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useTheme } from '../composables/useTheme'
 
 const { t } = useI18n()
+const { accent } = useTheme()
 
 // Expanded to 8 Khmer Clients with Ratings (Computed for translation)
 const reviews = computed(() => [
@@ -12,7 +14,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r1.role'),
     text: t('clients.reviews.r1.text'),
     icon: 'fa-user',
-    accentColor: '#f59e0b',
+    accentColor: accent.value,
     rating: 5
   },
   {
@@ -21,7 +23,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r2.role'),
     text: t('clients.reviews.r2.text'),
     icon: 'fa-user',
-    accentColor: '#fb923c',
+    accentColor: accent.value,
     rating: 5
   },
   {
@@ -30,7 +32,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r3.role'),
     text: t('clients.reviews.r3.text'),
     icon: 'fa-user',
-    accentColor: '#60a5fa',
+    accentColor: accent.value,
     rating: 5
   },
   {
@@ -39,7 +41,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r4.role'),
     text: t('clients.reviews.r4.text'),
     icon: 'fa-user',
-    accentColor: '#10b981',
+    accentColor: accent.value,
     rating: 5
   },
   {
@@ -48,7 +50,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r5.role'),
     text: t('clients.reviews.r5.text'),
     icon: 'fa-user',
-    accentColor: '#ec4899',
+    accentColor: accent.value,
     rating: 4.5
   },
   {
@@ -57,7 +59,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r6.role'),
     text: t('clients.reviews.r6.text'),
     icon: 'fa-user',
-    accentColor: '#818cf8',
+    accentColor: accent.value,
     rating: 5
   },
   {
@@ -66,7 +68,7 @@ const reviews = computed(() => [
     role: t('clients.reviews.r7.role'),
     text: t('clients.reviews.r7.text'),
     icon: 'fa-user',
-    accentColor: '#22d3ee',
+    accentColor: accent.value,
     rating: 5
   },
   {
@@ -75,22 +77,15 @@ const reviews = computed(() => [
     role: t('clients.reviews.r8.role'),
     text: t('clients.reviews.r8.text'),
     icon: 'fa-user',
-    accentColor: '#a855f7',
+    accentColor: accent.value,
     rating: 4.5
   }
 ])
 </script>
 
 <template>
-  <section id="clients" class="py-28 pb-12 bg-[#080c16] relative overflow-hidden border-t border-slate-800/60">
-    <!-- Background grid -->
-    <div class="absolute inset-0 z-0 opacity-[0.07]"
-         style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 30px 30px;">
-    </div>
+  <section id="clients" class="py-28 pb-12 bg-page relative overflow-hidden border-t border-slate-800/60">
 
-    <!-- Ambient glows -->
-    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"></div>
-    <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[150px] pointer-events-none"></div>
 
     <div class="relative z-10 w-full">
       <!-- Header -->
@@ -99,21 +94,21 @@ const reviews = computed(() => [
           <span class="flex h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
           {{ t('clients.badge') }}
         </span>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-strong tracking-tight">
           {{ t('clients.title') }}
         </h2>
       </div>
 
       <!-- Infinite Scroll Marquee -->
       <div class="relative w-full overflow-hidden py-4">
-        <div class="absolute left-0 top-0 bottom-0 w-32 z-20 bg-gradient-to-r from-[#080c16] to-transparent pointer-events-none"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-32 z-20 bg-gradient-to-l from-[#080c16] to-transparent pointer-events-none"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-32 z-20 bg-gradient-to-r from-page to-transparent pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-32 z-20 bg-gradient-to-l from-page to-transparent pointer-events-none"></div>
 
         <div class="flex animate-marquee hover:pause-animation">
           <!-- Two identical sets for a seamless loop -->
           <div v-for="set in 2" :key="set" class="flex gap-6 px-3" :aria-hidden="set === 2">
             <div v-for="(review, index) in reviews" :key="`${set}-${index}`"
-                 class="w-[380px] flex-shrink-0 flex flex-col rounded-2xl border bg-slate-900/80 border-slate-800 hover:border-slate-700 shadow-xl shadow-black/20 overflow-hidden transition-all duration-300 hover:-translate-y-1">
+                 class="w-[380px] flex-shrink-0 flex flex-col rounded-2xl border bg-slate-900/80 border-slate-800 hover:border-slate-700 overflow-hidden transition-all duration-300 hover:-translate-y-1">
               <div class="p-8 flex flex-col flex-1">
                 <!-- Author -->
                 <div class="flex items-center gap-3 mb-6">
@@ -122,7 +117,7 @@ const reviews = computed(() => [
                     <i class="fas text-sm" :class="review.icon" :style="`color: ${review.accentColor}`"></i>
                   </div>
                   <div class="min-w-0">
-                    <h4 class="text-white font-bold">{{ review.author }}</h4>
+                    <h4 class="text-strong font-bold">{{ review.author }}</h4>
                     <p class="text-slate-500 text-xs">{{ review.company }}</p>
                   </div>
                   <i class="fas fa-quote-right ml-auto text-xl" :style="`color: ${review.accentColor}30`"></i>
