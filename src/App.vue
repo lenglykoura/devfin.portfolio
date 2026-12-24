@@ -69,7 +69,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="font-sans text-slate-800 bg-[#020617] scroll-smooth relative">
+  <div class="font-sans text-slate-800 bg-nav scroll-smooth relative">
     <!-- Ring cursor (mouse devices only) -->
     <div
       v-if="hasMouse"
@@ -115,8 +115,7 @@ onUnmounted(() => {
 .cursor-dot {
   width: 6px;
   height: 6px;
-  background: #22d3ee;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+  background: var(--color-accent);
   transition: width 0.2s, height 0.2s, opacity 0.2s;
 }
 .cursor-dot.is-hover {
@@ -125,15 +124,14 @@ onUnmounted(() => {
 .cursor-ring {
   width: 34px;
   height: 34px;
-  border: 1.5px solid rgba(96, 165, 250, 0.6);
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.25);
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
   transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 .cursor-ring.is-hover {
   width: 56px;
   height: 56px;
-  background-color: rgba(59, 130, 246, 0.12);
-  border-color: rgba(34, 211, 238, 0.8);
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  border-color: var(--color-accent);
 }
 
 /* Hide the system cursor only when the ring cursor is active */

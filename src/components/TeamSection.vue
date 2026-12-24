@@ -52,22 +52,8 @@ const getImageUrl = (name) => {
 <template>
   <section
     id="team"
-    class="py-28 bg-[#080c16] relative overflow-hidden border-t border-slate-800/60"
+    class="py-28 bg-page relative overflow-hidden border-t border-slate-800/60"
   >
-    <!-- Background Decoration -->
-    <div
-      class="absolute inset-0 z-0 opacity-[0.07]"
-      style="
-        background-image: radial-gradient(#1e293b 1px, transparent 1px);
-        background-size: 30px 30px;
-      "
-    ></div>
-    <div
-      class="absolute top-0 left-1/3 w-[500px] h-[500px] rounded-full bg-blue-600/5 blur-[150px] pointer-events-none"
-    ></div>
-    <div
-      class="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-purple-500/5 blur-[150px] pointer-events-none"
-    ></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center mb-20" v-scroll-reveal>
@@ -78,7 +64,7 @@ const getImageUrl = (name) => {
           {{ t("team.badge") }}
         </span>
         <h2
-          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight"
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-strong tracking-tight"
         >
           {{ t("team.title") }}
         </h2>
@@ -97,12 +83,8 @@ const getImageUrl = (name) => {
           v-touch-active
           class="group relative w-full max-w-sm sm:w-72 lg:w-80"
         >
-          <!-- Hover / tap glow behind the card -->
-          <div
-            class="absolute -inset-3 rounded-3xl blur-2xl opacity-0 group-live:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-b from-blue-500/20 via-cyan-500/10 to-purple-500/20"
-          ></div>
         <div
-          class="shine relative h-[460px] w-full rounded-2xl overflow-hidden shadow-xl shadow-black/20 border border-slate-800 transition-all duration-500 group-live:-translate-y-2 group-live:shadow-2xl group-live:shadow-blue-900/40 group-live:border-blue-400/40"
+          class="shine relative h-[460px] w-full rounded-2xl overflow-hidden border border-slate-800 transition-all duration-500 group-live:-translate-y-2 group-live:border-blue-400/40"
         >
           <!-- Portrait -->
           <img
@@ -113,12 +95,12 @@ const getImageUrl = (name) => {
 
           <!-- Readability gradient: soft, bottom-anchored -->
           <div
-            class="absolute inset-0 bg-gradient-to-t from-[#0b1426]/85 from-5% via-[#0b1426]/30 via-35% to-transparent to-60%"
+            class="absolute inset-0 bg-gradient-to-t from-[#0e1012]/85 from-5% via-[#0e1012]/30 via-35% to-transparent to-60%"
           ></div>
 
           <!-- Extra darkening behind the text block, deepens on reveal -->
           <div
-            class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0b1426]/60 to-transparent opacity-40 transition-opacity duration-500 group-live:opacity-100"
+            class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0e1012]/60 to-transparent opacity-40 transition-opacity duration-500 group-live:opacity-100"
           ></div>
 
           <!-- Subtle brand tint on reveal -->
@@ -132,7 +114,7 @@ const getImageUrl = (name) => {
           ></div>
 
           <!-- Content -->
-          <div class="absolute inset-x-0 bottom-0 z-10 p-6">
+          <div class="theme-dark absolute inset-x-0 bottom-0 z-10 p-6">
             <div
               class="transition-transform duration-500 ease-out group-live:-translate-y-1"
             >
@@ -142,7 +124,7 @@ const getImageUrl = (name) => {
               <!-- Roles are comma-separated: first one is the badge, the rest follow as plain text -->
               <div class="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                 <span
-                  class="inline-flex items-center gap-1.5 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wider uppercase shadow-md shadow-blue-900/40"
+                  class="inline-flex items-center gap-1.5 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wider uppercase"
                 >
                   <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
                   {{ member.role.split(",")[0].trim() }}
@@ -173,7 +155,7 @@ const getImageUrl = (name) => {
                   target="_blank"
                   rel="noopener"
                   @click.stop
-                  class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white hover:bg-blue-600 hover:border-blue-500 transition-all duration-300 hover:-translate-y-1"
+                  class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 hover:-translate-y-1"
                 >
                   <i class="fab fa-telegram text-lg"></i>
                 </a>

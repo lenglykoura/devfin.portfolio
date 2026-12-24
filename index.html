@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Devfin.</title>
 
+    <!-- Apply the saved theme before the first paint, so the page never flashes dark -->
+    <script>
+      try {
+        if (localStorage.getItem("devfin-theme") === "light") document.documentElement.classList.add("light");
+      } catch {}
+    </script>
+
     <!-- Font Awesome (Required for Icons) -->
     <link
       rel="stylesheet"

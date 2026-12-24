@@ -1,8 +1,11 @@
 <script setup>
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { useTheme } from "../composables/useTheme";
+import CountUp from "./CountUp.vue";
 
 const { t, tm, rt } = useI18n();
+const { accent } = useTheme();
 
 const plans = computed(() => [
   {
@@ -12,7 +15,7 @@ const plans = computed(() => [
     description: t("pricing.plans.standard.desc"),
     features: tm("pricing.plans.standard.features").map((el) => rt(el)),
     icon: "fa-cube",
-    accentColor: "#38bdf8",
+    accentColor: accent.value,
     delay: 0,
   },
   {
@@ -23,7 +26,7 @@ const plans = computed(() => [
     features: tm("pricing.plans.sme.features").map((el) => rt(el)),
     popular: true,
     icon: "fa-rocket",
-    accentColor: "#60a5fa",
+    accentColor: accent.value,
     delay: 150,
   },
   {
@@ -33,7 +36,7 @@ const plans = computed(() => [
     description: t("pricing.plans.enterprise.desc"),
     features: tm("pricing.plans.enterprise.features").map((el) => rt(el)),
     icon: "fa-building",
-    accentColor: "#c084fc",
+    accentColor: accent.value,
     customPrice: true,
     delay: 300,
   },
@@ -43,24 +46,9 @@ const plans = computed(() => [
 <template>
   <section
     id="pricing"
-    class="py-28 bg-[#080c16] relative overflow-hidden border-t border-slate-800/60"
+    class="py-28 bg-page relative overflow-hidden border-t border-slate-800/60"
   >
-    <!-- Background grid -->
-    <div
-      class="absolute inset-0 z-0 opacity-[0.07]"
-      style="
-        background-image: radial-gradient(#1e293b 1px, transparent 1px);
-        background-size: 30px 30px;
-      "
-    ></div>
 
-    <!-- Ambient glows -->
-    <div
-      class="absolute top-0 left-1/3 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"
-    ></div>
-    <div
-      class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[150px] pointer-events-none"
-    ></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Header -->
@@ -72,7 +60,7 @@ const plans = computed(() => [
           {{ t("pricing.badge") }}
         </span>
         <h2
-          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight"
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-strong tracking-tight"
         >
           {{ t("pricing.title") }}
         </h2>
@@ -93,40 +81,24 @@ const plans = computed(() => [
           class="relative group"
           :class="plan.popular ? 'z-10' : ''"
         >
-          <!-- Glow behind popular card -->
-          <div
-            v-if="plan.popular"
-            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-b from-blue-500/50 via-blue-500/15 to-transparent pointer-events-none"
-          ></div>
-          <!-- Hover glow in the plan's color -->
-          <div
-            class="absolute -inset-4 rounded-3xl blur-2xl opacity-0 group-live:opacity-100 transition-opacity duration-500 pointer-events-none"
-            :style="`background: radial-gradient(circle at 50% 0%, ${plan.accentColor}25, transparent 70%)`"
-          ></div>
-
           <!-- Card -->
           <div
+            v-spotlight="plan.accentColor"
             class="relative flex flex-col h-full rounded-2xl border transition-all duration-300 hover:-translate-y-1 max-md:group-live:-translate-y-1 max-md:group-live:border-slate-600"
             :class="[
               plan.popular
-                ? 'bg-[#0c1629] border-blue-500/30 shadow-2xl shadow-blue-900/30 md:-translate-y-4 md:hover:-translate-y-5'
-                : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 shadow-xl shadow-black/20 overflow-hidden',
+                ? 'bg-hot border-accent md:-translate-y-4 md:hover:-translate-y-5'
+                : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 overflow-hidden',
             ]"
           >
             <!-- Popular badge: sits on the top edge, so this card can't clip overflow -->
             <span
               v-if="plan.popular"
-              class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 whitespace-nowrap bg-blue-600 text-white text-[11px] font-bold px-4 py-1.5 rounded-full border border-blue-400/50 tracking-wider uppercase shadow-lg shadow-blue-600/30"
+              class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 whitespace-nowrap bg-blue-600 text-white text-[11px] font-bold px-4 py-1.5 rounded-full border border-blue-400/50 tracking-wider uppercase"
             >
               <i class="fas fa-star text-[8px]"></i>
               MOST POPULAR
             </span>
-
-            <!-- Top accent bar -->
-            <div
-              class="h-[2px] w-full rounded-t-2xl"
-              :style="`background: linear-gradient(90deg, transparent, ${plan.accentColor}80, transparent)`"
-            ></div>
 
             <div
               class="p-8 lg:p-10 flex flex-col flex-1"
@@ -145,7 +117,7 @@ const plans = computed(() => [
                     :style="`color: ${plan.accentColor}`"
                   ></i>
                 </div>
-                <h3 class="text-lg font-bold text-white">
+                <h3 class="text-lg font-bold text-strong">
                   {{ plan.name }}
                 </h3>
               </div>
@@ -153,7 +125,7 @@ const plans = computed(() => [
               <!-- Price -->
               <div class="mb-4">
                 <template v-if="plan.customPrice">
-                  <span class="text-2xl font-extrabold text-white block">
+                  <span class="text-2xl font-extrabold text-strong block">
                     {{ plan.price }}
                   </span>
                   <span class="text-xs text-slate-500 font-medium mt-1 block">
@@ -162,8 +134,8 @@ const plans = computed(() => [
                 </template>
                 <template v-else>
                   <div class="flex items-baseline gap-2">
-                    <span class="text-5xl font-extrabold text-white tracking-tight">
-                      {{ plan.price }}
+                    <span class="text-5xl font-extrabold text-strong tracking-tight">
+                      <CountUp :value="plan.price" />
                     </span>
                     <span class="text-sm text-slate-500 font-medium">
                       {{ plan.period }}
@@ -206,8 +178,8 @@ const plans = computed(() => [
                 class="group/btn block w-full py-3.5 rounded-xl font-bold text-sm text-center transition-all duration-300 border"
                 :class="[
                   plan.popular
-                    ? 'bg-blue-600 text-white border-blue-500 hover:bg-blue-500 shadow-lg shadow-blue-600/25'
-                    : 'text-white border-slate-700 bg-slate-800/80 hover:bg-slate-700 hover:border-slate-600',
+                    ? 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
+                    : 'text-strong border-slate-700 bg-slate-800/80 hover:bg-slate-700 hover:border-slate-600',
                 ]"
               >
                 {{ t("pricing.getStarted") }}

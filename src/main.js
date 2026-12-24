@@ -17,6 +17,8 @@ app.use(i18n)
 // Custom Directive: v-scroll-reveal
 app.directive('scroll-reveal', {
     mounted(el, binding) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
         // Parse delay — supports v-scroll-reveal="200" or v-scroll-reveal="{ delay: 200 }"
         let delay = 0;
         if (binding.value) {
@@ -75,6 +77,48 @@ app.directive('scroll-reveal', {
         if (el._scrollRevealObserver) {
             el._scrollRevealObserver.disconnect();
         }
+    }
+})
+
+// Custom Directive: v-in-view
+// Adds .in-view once, the first time the element is properly on screen, to start its CSS animations.
+app.directive('in-view', {
+    mounted(el) {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting) return;
+                el.classList.add('in-view');
+                observer.disconnect();
+            },
+            { threshold: 0.35 }
+        );
+        observer.observe(el);
+        el._inViewObserver = observer;
+    },
+    unmounted(el) {
+        el._inViewObserver?.disconnect();
+    }
+})
+
+// Custom Directive: v-spotlight
+// Light that follows the mouse across a card (see .spotlight in style.css).
+app.directive('spotlight', {
+    mounted(el, binding) {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        el.classList.add('spotlight');
+        if (binding.value) el.style.setProperty('--spot', binding.value);
+        el._spotlightMove = (e) => {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        };
+        el.addEventListener('pointermove', el._spotlightMove, { passive: true });
+    },
+    updated(el, binding) {
+        if (binding.value) el.style.setProperty('--spot', binding.value);
+    },
+    unmounted(el) {
+        if (el._spotlightMove) el.removeEventListener('pointermove', el._spotlightMove);
     }
 })
 

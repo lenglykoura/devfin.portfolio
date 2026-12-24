@@ -1,8 +1,12 @@
 <script setup>
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { useTheme } from "../composables/useTheme";
+import logoDark from "../assets/images/logo-main.png";
+import logoWhite from "../assets/images/logo-white.png";
 
 const { t, locale } = useI18n();
+const { isLight } = useTheme();
 
 // Khmer copy uses Khmer digits for the year
 const year = computed(() => {
@@ -31,22 +35,15 @@ const socials = [
 </script>
 
 <template>
-  <footer class="relative bg-[#080c16] text-slate-400 pt-20 pb-10 border-t border-slate-800/60 overflow-hidden">
-    <!-- Background grid -->
-    <div
-      class="absolute inset-0 z-0 opacity-[0.07]"
-      style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 30px 30px;"
-    ></div>
-    <!-- Ambient glow -->
-    <div class="absolute -top-40 left-1/4 w-[500px] h-[400px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"></div>
+  <footer class="relative bg-page text-slate-400 pt-20 pb-10 border-t border-slate-800/60 overflow-hidden">
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 md:grid-cols-12 gap-10">
         <!-- Brand Column -->
         <div class="col-span-2 md:col-span-5">
           <a href="#home" class="inline-flex items-center gap-2 mb-5">
-            <img src="/src/assets/images/logo-white.png" alt="Devfin Logo" width="46" />
-            <span class="text-2xl font-bold text-white">Devfin.</span>
+            <img :src="isLight ? logoDark : logoWhite" alt="Devfin Logo" width="46" />
+            <span class="text-2xl font-bold text-strong">Devfin.</span>
           </a>
           <p class="text-slate-400 max-w-sm leading-relaxed text-sm">
             {{ t("footer.desc") }}
@@ -71,10 +68,10 @@ const socials = [
 
         <!-- Services -->
         <div class="md:col-span-3 md:col-start-7">
-          <h4 class="text-white font-bold mb-6 uppercase text-xs tracking-widest">{{ t("footer.services") }}</h4>
+          <h4 class="text-strong font-bold mb-6 uppercase text-xs tracking-widest">{{ t("footer.services") }}</h4>
           <ul class="space-y-3 text-sm">
             <li v-for="item in services" :key="item">
-              <a href="#services" class="group inline-flex items-center gap-2 hover:text-white transition-colors duration-300">
+              <a href="#services" class="group inline-flex items-center gap-2 hover:text-strong transition-colors duration-300">
                 <i class="fas fa-chevron-right text-[8px] text-blue-500 transition-transform duration-300 group-hover:translate-x-1"></i>
                 {{ item }}
               </a>
@@ -84,10 +81,10 @@ const socials = [
 
         <!-- Quick Links -->
         <div class="md:col-span-3">
-          <h4 class="text-white font-bold mb-6 uppercase text-xs tracking-widest">{{ t("footer.company") }}</h4>
+          <h4 class="text-strong font-bold mb-6 uppercase text-xs tracking-widest">{{ t("footer.company") }}</h4>
           <ul class="space-y-3 text-sm">
             <li v-for="link in quickLinks" :key="link.href">
-              <a :href="link.href" class="group inline-flex items-center gap-2 hover:text-white transition-colors duration-300">
+              <a :href="link.href" class="group inline-flex items-center gap-2 hover:text-strong transition-colors duration-300">
                 <i class="fas fa-chevron-right text-[8px] text-blue-500 transition-transform duration-300 group-hover:translate-x-1"></i>
                 {{ link.label }}
               </a>
@@ -99,9 +96,9 @@ const socials = [
       <!-- Bottom bar -->
       <div class="mt-16 pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p>{{ t("footer.copyright", { year }) }}</p>
-        <a href="#home" class="group inline-flex items-center gap-2 hover:text-white transition-colors duration-300">
+        <a href="#home" class="group inline-flex items-center gap-2 hover:text-strong transition-colors duration-300">
           {{ t("footer.backToTop") }}
-          <span class="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center justify-center transition-all duration-300 group-hover:bg-blue-600 group-hover:border-blue-500 group-hover:-translate-y-0.5">
+          <span class="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700 flex items-center justify-center transition-all duration-300 group-hover:text-white group-hover:bg-blue-600 group-hover:border-blue-600 group-hover:-translate-y-0.5">
             <i class="fas fa-arrow-up text-[10px]"></i>
           </span>
         </a>

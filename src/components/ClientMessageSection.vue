@@ -6,19 +6,8 @@ const { t } = useI18n();
 
 <template>
   <section
-    class="py-28 pt-16 bg-[#080c16] relative overflow-hidden flex items-center"
+    class="py-28 pt-16 bg-page relative overflow-hidden flex items-center"
   >
-    <!-- Background Decor -->
-    <div
-      class="absolute inset-0 z-0 opacity-[0.07]"
-      style="
-        background-image: radial-gradient(#1e293b 1px, transparent 1px);
-        background-size: 30px 30px;
-      "
-    ></div>
-    <div
-      class="absolute top-1/4 right-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"
-    ></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
       <div class="grid lg:grid-cols-2 gap-16 items-center">
@@ -31,7 +20,7 @@ const { t } = useI18n();
             {{ t("clientMessages.badge") }}
           </span>
           <h2
-            class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight"
+            class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-strong tracking-tight mb-6 leading-tight"
           >
             {{ t("clientMessages.title.line1") }}<br />
             {{ t("clientMessages.title.line2") }}
@@ -47,7 +36,7 @@ const { t } = useI18n();
 
           <a
             href="#how-it-works"
-            class="inline-flex items-center px-8 py-3.5 rounded-xl bg-blue-600 border border-blue-500 text-white font-bold text-sm hover:bg-blue-500 shadow-lg shadow-blue-600/25 transition-all duration-300"
+            class="inline-flex items-center px-8 py-3.5 rounded-xl bg-blue-600 border border-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-all duration-300"
           >
             {{ t("clientMessages.btn") }}
             <i class="fas fa-arrow-right ml-2 text-xs"></i>
@@ -60,16 +49,16 @@ const { t } = useI18n();
         >
           <!-- Notification 1 -->
           <div
-            class="animate-cycle-1 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl shadow-2xl shadow-black/30 flex items-center gap-4 border border-slate-800 w-full max-w-md z-30 origin-bottom"
+            class="animate-cycle-1 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl flex items-center gap-4 border border-slate-800 w-full max-w-md z-30 origin-bottom"
           >
             <div
-              class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-700 flex items-center justify-center flex-shrink-0 shadow-lg shadow-green-900/20"
+              class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center flex-shrink-0"
             >
               <i class="fas fa-check-circle text-white text-xl"></i>
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex justify-between items-baseline mb-1">
-                <h4 class="font-bold text-white text-sm">
+                <h4 class="font-bold text-strong text-sm">
                   {{ t("clientMessages.notifications.deploy.title") }}
                 </h4>
                 <span class="text-xs text-slate-500">{{
@@ -84,16 +73,16 @@ const { t } = useI18n();
 
           <!-- Notification 2 -->
           <div
-            class="animate-cycle-2 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl shadow-2xl shadow-black/30 flex items-center gap-4 border border-slate-800 w-full max-w-md z-20 origin-bottom"
+            class="animate-cycle-2 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl flex items-center gap-4 border border-slate-800 w-full max-w-md z-20 origin-bottom"
           >
             <div
-              class="w-12 h-12 rounded-xl bg-gradient-to-br from-devfin-500 to-blue-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-900/20"
+              class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center flex-shrink-0"
             >
               <i class="fas fa-bolt text-white text-xl"></i>
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex justify-between items-baseline mb-1">
-                <h4 class="font-bold text-white text-sm">
+                <h4 class="font-bold text-strong text-sm">
                   {{ t("clientMessages.notifications.update.title") }}
                 </h4>
                 <span class="text-xs text-slate-500">{{
@@ -108,16 +97,16 @@ const { t } = useI18n();
 
           <!-- Notification 3 -->
           <div
-            class="animate-cycle-3 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl shadow-2xl shadow-black/30 flex items-center gap-4 border border-slate-800 w-full max-w-md z-10 origin-bottom"
+            class="animate-cycle-3 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl flex items-center gap-4 border border-slate-800 w-full max-w-md z-10 origin-bottom"
           >
             <div
-              class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-purple-900/20"
+              class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center flex-shrink-0"
             >
               <i class="fas fa-chart-line text-white text-xl"></i>
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex justify-between items-baseline mb-1">
-                <h4 class="font-bold text-white text-sm">
+                <h4 class="font-bold text-strong text-sm">
                   {{ t("clientMessages.notifications.analytics.title") }}
                 </h4>
                 <span class="text-xs text-slate-500">{{
@@ -132,16 +121,16 @@ const { t } = useI18n();
 
           <!-- Notification 4 -->
           <div
-            class="animate-cycle-4 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl shadow-2xl shadow-black/30 flex items-center gap-4 border border-slate-800 w-full max-w-md z-0 origin-bottom"
+            class="animate-cycle-4 absolute right-0 bg-slate-900/90 backdrop-blur-md p-5 rounded-2xl flex items-center gap-4 border border-slate-800 w-full max-w-md z-0 origin-bottom"
           >
             <div
-              class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-orange-900/20"
+              class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center flex-shrink-0"
             >
               <i class="fas fa-user-plus text-white text-xl"></i>
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex justify-between items-baseline mb-1">
-                <h4 class="font-bold text-white text-sm">
+                <h4 class="font-bold text-strong text-sm">
                   {{ t("clientMessages.notifications.user.title") }}
                 </h4>
                 <span class="text-xs text-slate-500">{{
