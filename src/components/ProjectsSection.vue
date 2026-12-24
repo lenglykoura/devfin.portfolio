@@ -69,8 +69,6 @@ const projects = computed(() => [
     description: t("projects.items.loan.desc"),
     modules: modules("loan"),
     flow: flow("loan"),
-    image:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800",
     accentColor: accent.value,
     techStack: ["Vue.js", "Laravel", "MySQL"],
     delay: 0,
@@ -81,8 +79,6 @@ const projects = computed(() => [
     status: t("projects.items.hotel.status"),
     description: t("projects.items.hotel.desc"),
     features: features("hotel"),
-    image:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
     accentColor: accent.value,
     techStack: ["Vue.js", "Laravel", "MySQL"],
     delay: 150,
@@ -93,8 +89,6 @@ const projects = computed(() => [
     status: t("projects.items.pos.status"),
     description: t("projects.items.pos.desc"),
     features: features("pos"),
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800",
     accentColor: accent.value,
     techStack: [".NET Core", "C#", "SQL Server"],
     delay: 300,
@@ -106,8 +100,6 @@ const projects = computed(() => [
     description: t("projects.items.school.desc"),
     modules: modules("school"),
     flow: flow("school"),
-    image:
-      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=1200",
     accentColor: accent.value,
     techStack: ["Vue.js", "Laravel", "MySQL"],
     delay: 450,
@@ -266,9 +258,9 @@ onUnmounted(() => {
             "
             :style="`border-color: ${selected.accentColor}40`"
           >
-            <!-- Header image -->
-            <div class="relative h-44 sm:h-52">
-              <img :src="selected.image" :alt="selected.title" class="absolute inset-0 w-full h-full object-cover" />
+            <!-- Header: the same drawing as the card -->
+            <div class="relative h-48 sm:h-64">
+              <ProjectScreen :type="selected.screen" class="absolute inset-0" />
               <div class="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent"></div>
               <button
                 type="button"
