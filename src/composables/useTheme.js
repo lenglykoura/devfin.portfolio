@@ -5,9 +5,9 @@ const STORAGE_KEY = "devfin-theme";
 // index.html sets the class before the first paint; this only reads it
 const isLight = ref(document.documentElement.classList.contains("light"));
 
-// The logo's navy on light; a lighter tint of it on dark, where navy would not show.
+// The brand blue on light; a slightly lighter shade on dark, so text on it stays readable.
 // Same values as --color-accent in style.css (hex here, because some styles add an alpha, e.g. `${accent}40`)
-const accent = computed(() => (isLight.value ? "#1b4b82" : "#9dbfe6"));
+const accent = computed(() => (isLight.value ? "#2563eb" : "#3b82f6"));
 
 const apply = async () => {
   isLight.value = !isLight.value;

@@ -14,7 +14,7 @@
   --color-nav: #121416;
   --color-panel: #1a1d21;
   --color-hot: #1a1d21;
-  --color-accent: #9dbfe6;
+  --color-accent: #3b82f6;
 
   /* Hero terminal: text in quotes, and finished steps */
   --color-code-string: #d9b777;
@@ -27,7 +27,7 @@
   color-scheme: dark;
 
   --color-strong: #ffffff;
-  --color-accent: #9dbfe6;
+  --color-accent: #3b82f6;
 
   /* Neutral greys */
   --color-slate-100: #eff1f3;
@@ -41,16 +41,17 @@
   --color-slate-900: #1a1d21;
   --color-slate-950: #0e1012;
 
-  /* One accent, from the logo's navy: 600 and 700 are filled buttons, the rest is text and lines */
+  /* One accent, the brand blue #2563eb: 600 and 700 are filled buttons, the rest is text and lines.
+     Text uses a slightly lighter shade on dark so it stays readable. */
   --color-blue-300: var(--color-accent);
   --color-blue-400: var(--color-accent);
   --color-blue-500: var(--color-accent);
-  --color-blue-600: #2f5d94;
-  --color-blue-700: #3b6ea9;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
   --color-cyan-300: var(--color-accent);
   --color-cyan-400: var(--color-accent);
   --color-cyan-500: var(--color-accent);
-  --color-cyan-600: #4a6f9a;
+  --color-cyan-600: #2563eb;
   --color-purple-600: #5d6b7c;
 }
 
@@ -63,7 +64,7 @@ html.light {
   --color-nav: #ffffff;
   --color-panel: #ffffff;
   --color-hot: #ffffff;
-  --color-accent: #1b4b82;
+  --color-accent: #2563eb;
   --color-code-string: #85560f;
   --color-code-done: #26734a;
 
@@ -78,8 +79,8 @@ html.light {
   --color-slate-900: #ffffff;
   --color-slate-950: #f0f0ed;
 
-  --color-blue-600: #143a68;
-  --color-blue-700: #1f5290;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
 }
 
 /* Theme switch: only the circle from useTheme.js moves, without the default cross-fade */
