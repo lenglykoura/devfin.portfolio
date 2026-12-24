@@ -146,15 +146,23 @@ export const messages = {
                     title: 'Loan Management System',
                     status: 'Live',
                     desc: 'A complete dashboard for banks to manage borrowers, calculate interest automatically, and track payments.',
-                    groups: [
+                    flow: {
+                        title: 'One loan, from application to the daily report',
+                        steps: [
+                            { title: 'Customer applies', detail: 'Staff record the customer, their documents and the loan request.' },
+                            { title: 'Check and approve', detail: 'The system shows the customer\'s credit history, then a manager approves.' },
+                            { title: 'Disburse and collect', detail: 'The repayment schedule is created, and every payment gets a receipt.' },
+                            { title: 'Close the day', detail: 'The books close automatically, and reports update for every branch.' },
+                        ]
+                    },
+                    modules: [
                         {
-                            title: 'Loan Management',
+                            title: 'Loan management',
+                            summary: 'Every loan, from the first application to the last payment, in one place.',
                             items: [
-                                { name: 'Customer records', detail: 'Keep history, photos and documents organized' },
-                                { name: 'Loan tracking', detail: 'See each loan status instantly (good, late, bad)' },
-                                { name: 'Repayment schedule', detail: 'Create repayment schedules automatically' },
-                                { name: 'Collections', detail: 'Record payments and track the remaining balance' },
-                                { name: 'Deposits', detail: 'Manage deposits and withdrawals easily' }
+                                { name: 'Customers and loan applications', detail: 'Customer profiles with photos and documents, and applications tracked until approval' },
+                                { name: 'Repayment schedules', detail: 'Schedules are created automatically, and each payment is tracked against them' },
+                                { name: 'Interest and penalties', detail: 'Interest is calculated for you, and late payments get penalties by your rules' },
                             ],
                             reportsTitle: 'Key loan reports',
                             reports: [
@@ -167,15 +175,33 @@ export const messages = {
                                 'Detailed performance report',
                                 'Income by credit officer report',
                                 'Daily plan report',
-                                'Other reports on request'
-                            ]
+                                'Other reports on request',
+                            ],
                         },
                         {
-                            title: 'Accounting & Finance',
+                            title: 'Credit history check',
+                            summary: 'Know who you are lending to before you approve.',
                             items: [
-                                { name: 'Income and expenses', detail: 'Record capital, liabilities and expenses' },
-                                { name: 'Automatic daily closing', detail: 'Close the books every day to prevent wrong edits' },
-                                { name: 'Cash count', detail: 'Check the actual banknotes so no money goes missing' }
+                                { name: 'Customer background check', detail: 'See a customer\'s past loans and repayments before approving a new one' },
+                                { name: 'Credit history tracking', detail: 'Follow each loan\'s status over time: good, late or bad' },
+                            ],
+                        },
+                        {
+                            title: 'Savings and collections',
+                            summary: 'Savings, collections and cash stay accurate every day.',
+                            items: [
+                                { name: 'Savings management', detail: 'Open savings accounts and record deposits and withdrawals easily' },
+                                { name: 'Receipts and transactions', detail: 'Print a receipt for every payment and keep the full transaction history' },
+                                { name: 'Cash management', detail: 'Count the real banknotes at each branch so no money goes missing' },
+                            ],
+                        },
+                        {
+                            title: 'Accounting and finance',
+                            summary: 'Every transaction goes into the books automatically.',
+                            items: [
+                                { name: 'Chart of accounts', detail: 'Set up accounts for capital, liabilities, income and expenses' },
+                                { name: 'Accounting transactions', detail: 'Record entries and close the books daily, so past records cannot be changed by mistake' },
+                                { name: 'Financial reports', detail: 'Balance sheet, profit and loss, and cash flow by branch, ready anytime' },
                             ],
                             reportsTitle: 'Key accounting reports',
                             reports: [
@@ -185,20 +211,27 @@ export const messages = {
                                 'Expense report',
                                 'Cash flow report',
                                 'Branch cash report (banknotes)',
-                                'Overall financial summary'
-                            ]
+                                'Overall financial summary',
+                            ],
                         },
                         {
-                            title: 'HR & Payroll',
+                            title: 'HR and payroll',
+                            summary: 'Staff, attendance and salaries in the same system.',
                             items: [
-                                { name: 'Staff profiles', detail: 'Manage staff data and documents' },
-                                { name: 'Attendance and leave', detail: 'Clock in/out and request leave from the phone' },
-                                { name: 'Payroll', detail: 'Calculate salaries (twice a month)' },
-                                { name: 'Incentives', detail: 'Calculate CO incentives automatically' },
-                                { name: 'Staff ID cards', detail: 'Create and print ID cards instantly' },
-                                { name: 'HR reports', detail: 'Attendance and leave' }
-                            ]
-                        }
+                                { name: 'Staff management', detail: 'Staff profiles and documents, and ID cards printed instantly' },
+                                { name: 'Attendance and leave', detail: 'Clock in and out and request leave from the phone' },
+                                { name: 'Payroll and KPI', detail: 'Salaries calculated twice a month, with automatic incentives for credit officers' },
+                            ],
+                        },
+                        {
+                            title: 'System and security',
+                            summary: 'Grow to more branches and currencies and stay in control.',
+                            items: [
+                                { name: 'Branch management', detail: 'Run every branch in one system and compare them side by side' },
+                                { name: 'Multi-currency support', detail: 'Lend and collect in riel and US dollars' },
+                                { name: 'User permissions', detail: 'Each staff member sees and does only what their role allows' },
+                            ],
+                        },
                     ]
                 },
                 hotel: {
@@ -343,6 +376,33 @@ export const messages = {
         },
         // Sample text inside the project pictures (ProjectScreen.vue)
         signs: { loan: 'LOANS', hotel: 'HOTEL', pos: 'SHOP', school: 'SCHOOL' },
+        screens: {
+            loan: {
+                stats: ['Total lent', 'Collected', 'Late'],
+                chart: 'Monthly lending',
+                names: ['Sok Dara', 'Chan Sophea', 'Heng Vichet', 'Mao Sreynich'],
+                status: { ok: 'Good', warn: 'Late', bad: 'Bad' },
+            },
+            hotel: {
+                legend: ['Occupied', 'Free', 'Cleaning'],
+                guest: 'Sok Dara',
+                details: ['Room', 'Nights', 'Total'],
+                checkIn: 'Check in',
+            },
+            pos: {
+                products: ['Iced coffee', 'Water', 'Rice', 'Bread', 'Milk tea', 'Snack'],
+                receipt: 'Order',
+                total: 'Total',
+                pay: 'Pay',
+            },
+            school: {
+                title: 'Attendance today',
+                names: ['Sok Dara', 'Chan Sophea', 'Heng Vichet', 'Mao Sreynich', 'Kim Rithy'],
+                className: 'Grade 9A',
+                rate: 'Present',
+                week: 'This week',
+            },
+        },
         pricing: {
             badge: 'Pricing',
             title: 'Clear, Simple Pricing',
@@ -628,15 +688,23 @@ export const messages = {
                     title: 'ប្រព័ន្ធគ្រប់គ្រងប្រាក់កម្ចី',
                     status: 'កំពុងដំណើរការ',
                     desc: 'ប្រព័ន្ធគ្រប់គ្រងប្រាក់កម្ចីសម្រាប់ធនាគារ។ គណនាការប្រាក់ស្វ័យប្រវត្តិ និងតាមដានការសងប្រាក់។',
-                    groups: [
+                    flow: {
+                        title: 'កម្ចីមួយ ពីការស្នើសុំ ដល់របាយការណ៍ប្រចាំថ្ងៃ',
+                        steps: [
+                            { title: 'អតិថិជនស្នើសុំ', detail: 'បុគ្គលិកកត់ត្រាព័ត៌មានអតិថិជន ឯកសារ និងសំណើកម្ចី។' },
+                            { title: 'ពិនិត្យ និងអនុម័ត', detail: 'ប្រព័ន្ធបង្ហាញប្រវត្តិឥណទានអតិថិជន បន្ទាប់មកអ្នកគ្រប់គ្រងអនុម័ត។' },
+                            { title: 'បើកប្រាក់ និងប្រមូលប្រាក់', detail: 'តារាងសងប្រាក់បង្កើតស្វ័យប្រវត្តិ ហើយការបង់ម្តងៗមានបង្កាន់ដៃ។' },
+                            { title: 'បិទបញ្ជីប្រចាំថ្ងៃ', detail: 'បិទបញ្ជីស្វ័យប្រវត្តិ ហើយរបាយការណ៍គ្រប់សាខាធ្វើបច្ចុប្បន្នភាពភ្លាមៗ។' },
+                        ]
+                    },
+                    modules: [
                         {
-                            title: 'គ្រប់គ្រងប្រាក់កម្ចី (Loan)',
+                            title: 'គ្រប់គ្រងប្រាក់កម្ចី',
+                            summary: 'កម្ចីនីមួយៗ ចាប់ពីសំណើដំបូង ដល់ការបង់ចុងក្រោយ នៅកន្លែងតែមួយ។',
                             items: [
-                                { name: 'ព័ត៌មានអតិថិជន', detail: 'ទុកប្រវត្តិ រូបថត និងឯកសារច្បាស់លាស់' },
-                                { name: 'តាមដានកម្ចី', detail: 'ដឹងស្ថានភាពកម្ចីភ្លាមៗ (ល្អ, យឺត, ខូច)' },
-                                { name: 'តារាងសងប្រាក់', detail: 'បង្កើតតារាងសងស្វ័យប្រវត្តិ' },
-                                { name: 'ការប្រមូលប្រាក់', detail: 'កត់ត្រាការបង់ និងតាមដានបំណុលនៅសល់' },
-                                { name: 'ប្រាក់តម្កល់', detail: 'គ្រប់គ្រងការដាក់-ដកប្រាក់កក់ងាយស្រួល' }
+                                { name: 'អតិថិជន និងសំណើកម្ចី', detail: 'ប្រវត្តិរូបអតិថិជន រូបថត និងឯកសារ ហើយតាមដានសំណើរហូតដល់អនុម័ត' },
+                                { name: 'កាលវិភាគបង់ប្រាក់', detail: 'បង្កើតតារាងសងស្វ័យប្រវត្តិ និងតាមដានការបង់នីមួយៗ' },
+                                { name: 'ការប្រាក់ និងពិន័យ', detail: 'គណនាការប្រាក់ស្វ័យប្រវត្តិ និងពិន័យការបង់យឺតតាមគោលការណ៍របស់អ្នក' },
                             ],
                             reportsTitle: 'របាយការណ៍កម្ចីសំខាន់ៗ',
                             reports: [
@@ -649,15 +717,33 @@ export const messages = {
                                 'របាយការណ៍ លទ្ធផលលម្អិត',
                                 'របាយការណ៍ ចំណូលតាមមន្រ្តីឥណទាន',
                                 'របាយការណ៍ ផែនការប្រចាំថ្ងៃ',
-                                'របាយការណ៍ ផ្សេងៗតាមតម្រូវការជាក់ស្តែង'
-                            ]
+                                'របាយការណ៍ ផ្សេងៗតាមតម្រូវការជាក់ស្តែង',
+                            ],
                         },
                         {
-                            title: 'គណនេយ្យ និងហិរញ្ញវត្ថុ (Accounting)',
+                            title: 'ពិនិត្យប្រវត្តិឥណទាន',
+                            summary: 'ស្គាល់អតិថិជនច្បាស់ មុនពេលអនុម័តកម្ចី។',
                             items: [
-                                { name: 'ចំណូល-ចំណាយ', detail: 'កត់ត្រាដើមទុន បំណុល និងការចំណាយ' },
-                                { name: 'បិទបញ្ជីស្វ័យប្រវត្តិ', detail: 'បិទបញ្ជីរាល់ថ្ងៃ ការពារការកែទិន្នន័យខុស' },
-                                { name: 'រាប់លុយជាក់ស្តែង', detail: 'ផ្ទៀងផ្ទាត់ចំនួនសន្លឹកលុយ មិនខ្លាចបាត់' }
+                                { name: 'ពិនិត្យប្រវត្តិអតិថិជន', detail: 'មើលកម្ចី និងការសងពីមុនរបស់អតិថិជន មុនអនុម័តកម្ចីថ្មី' },
+                                { name: 'តាមដានប្រវត្តិឥណទាន', detail: 'ដឹងស្ថានភាពកម្ចីនីមួយៗ (ល្អ, យឺត, ខូច)' },
+                            ],
+                        },
+                        {
+                            title: 'ប្រាក់សន្សំ និងការប្រមូលប្រាក់',
+                            summary: 'ប្រាក់សន្សំ ការប្រមូល និងសាច់ប្រាក់ ត្រឹមត្រូវរាល់ថ្ងៃ។',
+                            items: [
+                                { name: 'គ្រប់គ្រងប្រាក់សន្សំ', detail: 'បើកគណនីសន្សំ និងកត់ត្រាការដាក់-ដកប្រាក់ងាយស្រួល' },
+                                { name: 'បង្កាន់ដៃ និងប្រតិបត្តិការ', detail: 'បោះពុម្ពបង្កាន់ដៃគ្រប់ការបង់ និងរក្សាប្រវត្តិប្រតិបត្តិការទាំងអស់' },
+                                { name: 'គ្រប់គ្រងសាច់ប្រាក់', detail: 'ផ្ទៀងផ្ទាត់ចំនួនសន្លឹកលុយជាក់ស្តែងនៅសាខា មិនខ្លាចបាត់' },
+                            ],
+                        },
+                        {
+                            title: 'គណនេយ្យ និងហិរញ្ញវត្ថុ',
+                            summary: 'ប្រតិបត្តិការនីមួយៗចូលបញ្ជីគណនេយ្យស្វ័យប្រវត្តិ។',
+                            items: [
+                                { name: 'គ្រប់គ្រងគណនី', detail: 'រៀបចំគណនីដើមទុន បំណុល ចំណូល និងចំណាយ' },
+                                { name: 'ប្រតិបត្តិការគណនេយ្យ', detail: 'កត់ត្រាប្រតិបត្តិការ និងបិទបញ្ជីរាល់ថ្ងៃ ការពារការកែទិន្នន័យខុស' },
+                                { name: 'របាយការណ៍ហិរញ្ញវត្ថុ', detail: 'តុល្យការ ចំណេញ-ខាត និងលំហូរសាច់ប្រាក់តាមសាខា ពេលណាក៏បាន' },
                             ],
                             reportsTitle: 'របាយការណ៍គណនេយ្យសំខាន់ៗ',
                             reports: [
@@ -667,20 +753,27 @@ export const messages = {
                                 'របាយការណ៍ ចំណាយ',
                                 'របាយការណ៍ លំហូរសាច់ប្រាក់',
                                 'របាយការណ៍ សាច់ប្រាក់ប្រចាំសាខា (សន្លឹកលុយ)',
-                                'របាយការណ៍ សង្ខេបហិរញ្ញវត្ថុរួម'
-                            ]
+                                'របាយការណ៍ សង្ខេបហិរញ្ញវត្ថុរួម',
+                            ],
                         },
                         {
-                            title: 'គ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែ (HR & Payroll)',
+                            title: 'ធនធានមនុស្ស និងប្រាក់ខែ',
+                            summary: 'បុគ្គលិក វត្តមាន និងប្រាក់ខែ នៅក្នុងប្រព័ន្ធតែមួយ។',
                             items: [
-                                { name: 'ប្រវត្តិរូបបុគ្គលិក', detail: 'គ្រប់គ្រងទិន្នន័យ និងឯកសារបុគ្គលិក' },
-                                { name: 'វត្តមាន និងច្បាប់', detail: 'ចុះវត្តមាន (Clock in/out) និងសុំច្បាប់តាមទូរស័ព្ទ' },
-                                { name: 'បើកប្រាក់ខែ', detail: 'គណនាប្រាក់ខែ (ពាក់កណ្ដាលខែម្ដង)' },
-                                { name: 'ប្រាក់លើកទឹកចិត្ត', detail: 'គណនា Incentive ជូន CO ស្វ័យប្រវត្តិ' },
-                                { name: 'កាតបុគ្គលិក', detail: 'បង្កើត និងបោះពុម្ពកាត (ID Card) ភ្លាមៗ' },
-                                { name: 'របាយការណ៍ HR', detail: 'វត្តមាន ច្បាប់។' }
-                            ]
-                        }
+                                { name: 'គ្រប់គ្រងបុគ្គលិក', detail: 'ប្រវត្តិរូប ឯកសារ និងបោះពុម្ពកាតបុគ្គលិកភ្លាមៗ' },
+                                { name: 'វត្តមាន និងការឈប់សម្រាក', detail: 'ចុះវត្តមាន (Clock in/out) និងសុំច្បាប់តាមទូរស័ព្ទ' },
+                                { name: 'ប្រាក់ខែ និង KPI', detail: 'គណនាប្រាក់ខែពាក់កណ្ដាលខែម្ដង និង Incentive ជូន CO ស្វ័យប្រវត្តិ' },
+                            ],
+                        },
+                        {
+                            title: 'គ្រប់គ្រងប្រព័ន្ធ និងសុវត្ថិភាព',
+                            summary: 'ពង្រីកសាខា និងរូបិយប័ណ្ណ ដោយគ្រប់គ្រងបានគ្រប់ពេល។',
+                            items: [
+                                { name: 'គ្រប់គ្រងសាខា', detail: 'គ្រប់គ្រងគ្រប់សាខាក្នុងប្រព័ន្ធតែមួយ និងប្រៀបធៀបគ្នា' },
+                                { name: 'គាំទ្ររូបិយប័ណ្ណច្រើន', detail: 'ផ្តល់កម្ចី និងប្រមូលប្រាក់ជាប្រាក់រៀល និងដុល្លារ' },
+                                { name: 'សិទ្ធិអ្នកប្រើប្រាស់', detail: 'បុគ្គលិកម្នាក់ៗ មើល និងធ្វើបានតែអ្វីដែលតួនាទីអនុញ្ញាត' },
+                            ],
+                        },
                     ]
                 },
                 hotel: {
@@ -825,6 +918,33 @@ export const messages = {
         },
         // Sample text inside the project pictures (ProjectScreen.vue)
         signs: { loan: 'ប្រាក់កម្ចី', hotel: 'សណ្ឋាគារ', pos: 'ហាងលក់ទំនិញ', school: 'សាលារៀន' },
+        screens: {
+            loan: {
+                stats: ['ឥណទានសរុប', 'ប្រមូលបាន', 'យឺត'],
+                chart: 'ការផ្តល់កម្ចីប្រចាំខែ',
+                names: ['សុខ ដារ៉ា', 'ចាន់ សុភា', 'ហេង វិចិត្រ', 'ម៉ៅ ស្រីនិច'],
+                status: { ok: 'ល្អ', warn: 'យឺត', bad: 'ខូច' },
+            },
+            hotel: {
+                legend: ['មានភ្ញៀវ', 'ទំនេរ', 'កំពុងសម្អាត'],
+                guest: 'សុខ ដារ៉ា',
+                details: ['បន្ទប់', 'យប់', 'សរុប'],
+                checkIn: 'ចូលស្នាក់នៅ',
+            },
+            pos: {
+                products: ['កាហ្វេទឹកកក', 'ទឹកសុទ្ធ', 'អង្ករ', 'នំប៉័ង', 'តែទឹកដោះគោ', 'នំខ្ចប់'],
+                receipt: 'ការកុម្ម៉ង់',
+                total: 'សរុប',
+                pay: 'បង់ប្រាក់',
+            },
+            school: {
+                title: 'វត្តមានថ្ងៃនេះ',
+                names: ['សុខ ដារ៉ា', 'ចាន់ សុភា', 'ហេង វិចិត្រ', 'ម៉ៅ ស្រីនិច', 'គឹម រិទ្ធី'],
+                className: 'ថ្នាក់ទី៩ក',
+                rate: 'មានវត្តមាន',
+                week: 'សប្តាហ៍នេះ',
+            },
+        },
         pricing: {
             badge: 'តម្លៃសេវា',
             title: 'តម្លៃច្បាស់លាស់',

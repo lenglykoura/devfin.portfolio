@@ -12,28 +12,16 @@ const features = (key) => {
   return Array.isArray(list) ? list.map((el) => rt(el)) : [];
 };
 
-// Sectioned feature lists (title, feature items, optional reports); read leaf by leaf with t()
-const GROUP_ICONS = ["fa-hand-holding-dollar", "fa-calculator", "fa-users"];
-const groups = (key) => {
-  const raw = tm(`projects.items.${key}.groups`);
-  if (!Array.isArray(raw)) return [];
-  return raw.map((g, gi) => {
-    const base = `projects.items.${key}.groups.${gi}`;
-    return {
-      icon: GROUP_ICONS[gi] || "fa-layer-group",
-      title: t(`${base}.title`),
-      items: g.items.map((_, i) => ({
-        name: t(`${base}.items.${i}.name`),
-        detail: t(`${base}.items.${i}.detail`),
-      })),
-      reportsTitle: g.reports ? t(`${base}.reportsTitle`) : "",
-      reports: (g.reports || []).map((_, i) => t(`${base}.reports.${i}`)),
-    };
-  });
-};
-
 // Detailed systems: a tab per module, plus the steps of a typical day
 const MODULE_ICONS = {
+  loan: [
+    "fa-hand-holding-dollar",
+    "fa-magnifying-glass-chart",
+    "fa-piggy-bank",
+    "fa-calculator",
+    "fa-users",
+    "fa-shield-halved",
+  ],
   school: [
     "fa-user-graduate",
     "fa-clipboard-check",
@@ -79,7 +67,8 @@ const projects = computed(() => [
     title: t("projects.items.loan.title"),
     status: t("projects.items.loan.status"),
     description: t("projects.items.loan.desc"),
-    groups: groups("loan"),
+    modules: modules("loan"),
+    flow: flow("loan"),
     image:
       "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800",
     accentColor: accent.value,
@@ -190,7 +179,7 @@ onUnmounted(() => {
         >
 
           <div
-            class="relative flex md:h-[520px] flex-col rounded-2xl overflow-hidden border border-slate-800 group-live:border-(--accent-soft) transition-all duration-500 group-live:-translate-y-1.5 bg-slate-900"
+            class="relative flex md:h-[380px] flex-col rounded-2xl overflow-hidden border border-slate-800 group-live:border-(--accent-soft) transition-all duration-500 group-live:-translate-y-1.5 bg-slate-900"
           >
             <!-- Picture of the place the system is for: zooms a little on hover -->
             <div class="relative aspect-[27/19] overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
@@ -198,6 +187,8 @@ onUnmounted(() => {
                 :type="project.screen"
                 class="transition-transform duration-700 ease-out group-live:scale-105"
               />
+              <!-- Blend the picture into the card instead of a hard edge -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-slate-900 to-transparent"></div>
             </div>
 
             <!-- Status -->
@@ -211,10 +202,10 @@ onUnmounted(() => {
             </div>
 
             <!-- Bottom content -->
-            <div class="relative p-6 lg:p-8 lg:pt-6">
+            <div class="relative p-6 lg:px-8 lg:pt-4">
               <div class="transition-transform duration-500 ease-out group-live:-translate-y-1">
                 <h3
-                  class="text-2xl lg:text-3xl font-bold text-strong group-live:text-(--accent) transition-colors duration-300"
+                  class="text-xl lg:text-2xl font-bold text-strong group-live:text-(--accent) transition-colors duration-300"
                 >
                   {{ project.title }}
                 </h3>
@@ -229,7 +220,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Tech stack -->
-                <div class="flex flex-wrap gap-2 mt-5">
+                <div class="flex flex-wrap gap-2 mt-4">
                   <span
                     v-for="tech in project.techStack"
                     :key="tech"
@@ -242,7 +233,7 @@ onUnmounted(() => {
 
                 <!-- Click hint -->
                 <span
-                  class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-strong/80 group-live:text-(--accent) transition-colors duration-300"
+                  class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-strong/80 group-live:text-(--accent) transition-colors duration-300"
                 >
                   {{ t("projects.viewFeatures") }}
                   <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-live:translate-x-1"></i>
@@ -271,7 +262,7 @@ onUnmounted(() => {
           <div
             class="popup-panel relative w-full max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-panel border shadow-2xl"
             :class="
-              selected.modules?.length ? 'sm:max-w-5xl' : selected.groups?.length ? 'sm:max-w-3xl' : 'sm:max-w-2xl'
+              selected.modules?.length ? 'sm:max-w-5xl' : 'sm:max-w-2xl'
             "
             :style="`border-color: ${selected.accentColor}40`"
           >
@@ -301,7 +292,7 @@ onUnmounted(() => {
               </h3>
               <p class="mt-3 max-w-3xl text-slate-300 leading-relaxed">{{ selected.description }}</p>
 
-              <!-- Detailed system (e.g. school) -->
+              <!-- Detailed system (loan, school) -->
               <ProjectModules
                 v-if="selected.modules?.length"
                 :modules="selected.modules"
@@ -314,58 +305,8 @@ onUnmounted(() => {
                 {{ t("projects.featuresTitle") }}
               </h4>
 
-              <!-- Sectioned features (e.g. loan system) -->
-              <div v-if="!selected.modules?.length && selected.groups?.length" class="space-y-5">
-                <section
-                  v-for="(group, gi) in selected.groups"
-                  :key="group.title"
-                  class="popup-item rounded-2xl border border-slate-800 bg-slate-800/30 p-5"
-                  :style="`animation-delay: ${120 + gi * 80}ms`"
-                >
-                  <div class="flex items-center gap-3 mb-4">
-                    <span
-                      class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                      :style="`background: ${selected.accentColor}20`"
-                    >
-                      <i class="fas text-sm" :class="group.icon" :style="`color: ${selected.accentColor}`"></i>
-                    </span>
-                    <h5 class="text-base font-bold text-strong">
-                      <span :style="`color: ${selected.accentColor}`">{{ gi + 1 }}.</span>
-                      {{ group.title }}
-                    </h5>
-                  </div>
-
-                  <ul class="space-y-2.5">
-                    <li v-for="item in group.items" :key="item.name" class="flex items-start gap-3 text-sm">
-                      <i class="fas fa-check text-[10px] mt-1.5 shrink-0" :style="`color: ${selected.accentColor}`"></i>
-                      <span class="text-slate-300">
-                        <span class="font-semibold text-strong">{{ item.name }}:</span>
-                        {{ item.detail }}
-                      </span>
-                    </li>
-                  </ul>
-
-                  <template v-if="group.reports.length">
-                    <p class="mt-5 mb-3 flex items-center gap-2 text-xs font-bold text-slate-400">
-                      <i class="fas fa-chart-column" :style="`color: ${selected.accentColor}`"></i>
-                      {{ group.reportsTitle }}
-                    </p>
-                    <ul class="grid sm:grid-cols-2 gap-x-4 gap-y-2">
-                      <li
-                        v-for="report in group.reports"
-                        :key="report"
-                        class="flex items-start gap-2 text-xs text-slate-400"
-                      >
-                        <span class="w-1 h-1 rounded-full mt-1.5 shrink-0" :style="`background: ${selected.accentColor}`"></span>
-                        {{ report }}
-                      </li>
-                    </ul>
-                  </template>
-                </section>
-              </div>
-
               <!-- Simple feature list -->
-              <ul v-else-if="!selected.modules?.length" class="grid sm:grid-cols-2 gap-3">
+              <ul v-if="!selected.modules?.length" class="grid sm:grid-cols-2 gap-3">
                 <li
                   v-for="(feature, i) in selected.features"
                   :key="feature"

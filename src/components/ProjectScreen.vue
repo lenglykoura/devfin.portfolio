@@ -1,311 +1,351 @@
 <script setup>
 import { useI18n } from "vue-i18n";
-import ScenePerson from "./ScenePerson.vue";
 
-// Picture for each project card. It shows the place the system is for, so the card is clear
-// before the title is read. Drawn as SVG: sharp at any size, and the sign follows the site language.
+// Picture for each project card: a simple drawing of the business (bank, hotel, shop, school)
+// with a small screen of our system floating in front of it. Drawn as SVG with the site's theme
+// colours, so it follows dark/light mode. Text comes from `signs` and `screens` in translate.js.
+// (Earlier versions: cartoon scenes in commit b9f324b.)
 defineProps({
   type: { type: String, required: true }, // loan | hotel | pos | school
 });
 
 const { t } = useI18n();
 
-const skies = {
-  loan: ["#0c4a7c", "#4aa5dc"],
-  hotel: ["#251a5e", "#8a5fd0"],
-  pos: ["#0c5c58", "#12766f"],
-  school: ["#1f8fc4", "#a9e0ee"],
-};
-const grounds = { loan: "#0b3556", hotel: "#1c1445", pos: "#083f3d", school: "#3c9a5f" };
-
-// Hotel windows: 1 is lit, 2 turns on and off
-const windows = [1, 0, 1, 2, 0, 1, 2, 1, 1, 2, 0, 1].map((state, i) => ({
-  x: 186 + (i % 4) * 44,
-  y: 96 + Math.floor(i / 4) * 42,
-  state,
-}));
-
-// Goods on the shop shelves: x, width, height, color
-const shelves = [
-  { y: 92, goods: [[36, 20, 38, "#f59e0b"], [60, 20, 38, "#f59e0b"], [88, 16, 44, "#ef4444"], [108, 16, 44, "#ef4444"], [132, 28, 28, "#e2e8f0"], [168, 18, 40, "#38bdf8"], [190, 18, 40, "#38bdf8"]] },
-  { y: 152, goods: [[36, 30, 30, "#a78bfa"], [70, 30, 30, "#a78bfa"], [108, 18, 42, "#fde68a"], [130, 18, 42, "#fde68a"], [156, 22, 34, "#fb7185"], [182, 22, 34, "#fb7185"]] },
+// Loan screen
+const loanBars = [14, 21, 17, 26, 23, 32, 35];
+const loanRows = [
+  { name: 0, amount: "$1,200", status: "ok" },
+  { name: 2, amount: "$2,000", status: "warn" },
 ];
-const barcode = [0, 4, 7, 12, 15, 19, 24, 27];
+
+// Hotel building: window lights per floor; 1 lit, 2 warm light, 0 dark. One window blinks.
+const hotelWindows = [
+  [1, 0, 2, 1],
+  [0, 1, 1, 0],
+  [2, 1, 0, 1],
+  [1, 0, 1, 2],
+  [0, 2, 1, 1],
+];
+// Hotel screen: 1 occupied, 0 free, 2 cleaning
+const rooms = [1, 0, 1, 2, 1, 1, 0, 1];
+
+// Shop screen: items point into screens.pos.products; 2.50 + 3.00 + 4.50 = 10.00
+const receipt = [
+  { item: 0, price: "$2.50" },
+  { item: 2, price: "$3.00" },
+  { item: 4, price: "$4.50" },
+];
+// Goods on the shop window shelves: x, shelf, colour
+const goods = [
+  [92, 0, "warn"], [108, 0, "acc"], [124, 0, "ok"], [148, 0, "warn"], [166, 0, "acc"],
+  [94, 1, "ok"], [112, 1, "warn"], [132, 1, "acc"], [152, 1, "ok"], [170, 1, "warn"],
+];
+
+// School screen: name index and arrival time (null = absent)
+const students = [
+  { name: 0, time: "7:02" },
+  { name: 1, time: "7:05" },
+  { name: 3, time: null },
+];
 </script>
 
 <template>
   <svg
     v-in-view
-    class="scene block h-full w-full"
-    viewBox="0 0 540 320"
-    preserveAspectRatio="xMidYMax meet"
+    class="block h-full w-full"
+    viewBox="0 0 540 288"
+    preserveAspectRatio="xMidYMid meet"
     aria-hidden="true"
   >
-    <defs>
-      <linearGradient :id="`sky-${type}`" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" :stop-color="skies[type][0]" />
-        <stop offset="1" :stop-color="skies[type][1]" />
-      </linearGradient>
-    </defs>
-    <rect x="-200" y="-300" width="940" height="620" :fill="`url(#sky-${type})`" />
-    <rect x="-200" y="282" width="940" height="40" :fill="grounds[type]" />
+    <rect x="-300" y="-300" width="1140" height="920" class="bg" />
+    <rect x="-300" y="268" width="1140" height="400" class="ground" />
 
-    <!-- Loan: the lender gives cash, the customer pays it back -->
+    <!-- ===== Business building ===== -->
+
+    <!-- Bank -->
     <g v-if="type === 'loan'">
-      <path d="M-200 282 V214 h230 v-30 h60 v50 h190 v-34 h70 v24 h90 v-44 h70 v60 h230 v42 z" fill="#0b3556" opacity=".28" />
-      <!-- Office -->
-      <path d="M36 130 L132 74 L228 130 z" fill="#f8fafc" />
-      <circle cx="132" cy="108" r="17" fill="#fbbf24" />
-      <text x="132" y="115.5" class="sign" font-size="21" fill="#7c4a03">$</text>
-      <rect x="42" y="130" width="180" height="30" fill="#dbe7f3" />
-      <text x="132" y="151.5" class="sign" font-size="17" fill="#0c4a7c">{{ t("signs.loan") }}</text>
-      <rect x="50" y="160" width="164" height="108" fill="#9dbbd6" />
-      <rect v-for="x in [54, 88, 158, 192]" :key="x" :x="x" y="160" width="18" height="108" fill="#f8fafc" />
-      <rect x="114" y="196" width="36" height="72" rx="3" fill="#0c4a7c" />
-      <circle cx="143" cy="234" r="2.5" fill="#fbbf24" />
-      <rect x="38" y="266" width="188" height="9" fill="#f8fafc" />
-      <rect x="28" y="274" width="208" height="9" fill="#dbe7f3" />
-
-      <!-- Money goes out along the top, and comes back along the bottom -->
-      <path d="M240 158 Q326 86 412 150" class="route" />
-      <path d="M402 141 L413 151 L399 155" class="route-tip" />
-      <path d="M394 244 Q320 272 250 240" class="route" />
-      <path d="M263 238 L249 239 L257 251" class="route-tip" />
-      <g class="note" transform="translate(326 120)">
-        <rect x="-39" y="-21" width="78" height="42" rx="5" fill="#15803d" transform="rotate(-9)" />
-        <rect x="-39" y="-21" width="78" height="42" rx="5" fill="#4ade80" />
-        <rect x="-33" y="-15" width="66" height="30" rx="3" fill="none" stroke="#15803d" stroke-width="2" />
-        <circle r="11" fill="#15803d" />
-        <text y="6" class="sign" font-size="16" fill="#dcfce7">$</text>
-      </g>
-      <g v-for="(x, i) in [292, 322, 352]" :key="x" class="coin" :style="`--d: ${i * 250}ms`">
-        <circle :cx="x" cy="253" r="12" fill="#f59e0b" />
-        <circle :cx="x" cy="253" r="8.5" fill="#fcd34d" />
-        <text :x="x" y="258" class="sign" font-size="13" fill="#92400e">$</text>
-      </g>
-      <g transform="translate(446 283) scale(-1.3 1.3)">
-        <ScenePerson shirt="#f97316" trousers="#1e3a5f" />
-      </g>
+      <rect x="56" y="256" width="228" height="12" class="ln2" />
+      <rect x="68" y="246" width="204" height="10" class="col" />
+      <rect x="80" y="150" width="180" height="96" class="bld" />
+      <rect v-for="x in [92, 120, 204, 232]" :key="x" :x="x" y="152" width="16" height="94" class="col" />
+      <rect x="150" y="190" width="40" height="56" rx="4" class="door" />
+      <rect x="169" y="196" width="2" height="50" class="ln2" />
+      <rect x="72" y="134" width="196" height="18" class="ln2" />
+      <text x="170" y="147" class="sign">{{ t("signs.loan") }}</text>
+      <path d="M64 134 L170 86 L276 134 Z" class="col" />
+      <circle cx="170" cy="115" r="13" class="warn" />
+      <text x="170" y="120" class="coin">$</text>
     </g>
 
-    <!-- Hotel: a lit building at night, with a guest arriving -->
+    <!-- Hotel -->
     <g v-else-if="type === 'hotel'">
-      <path d="M84 50 a25 25 0 1 0 21 34 a21 21 0 1 1 -21 -34 z" fill="#fef3c7" />
-      <circle v-for="([x, y], i) in [[36, 128], [132, 44], [140, 120], [420, 116], [488, 150], [30, 40], [462, 92]]" :key="i" :cx="x" :cy="y" r="1.8" fill="#fff" />
-      <path d="M-200 282 V206 h200 v-34 h54 v56 h340 v-46 h60 v34 h286 v66 z" fill="#1c1445" opacity=".4" />
-      <!-- Building -->
-      <rect x="166" y="78" width="208" height="205" fill="#f5f0ff" />
-      <rect x="158" y="70" width="224" height="11" rx="3" fill="#c4b5fd" />
-      <!-- Roof sign -->
-      <path d="M196 70 V56 M344 70 V56" stroke="#c4b5fd" stroke-width="5" />
-      <rect x="180" y="20" width="180" height="40" rx="7" fill="#e11d48" />
-      <text x="270" y="48" class="sign" font-size="24" fill="#fff" :letter-spacing="$i18n.locale === 'en' ? 3 : 0">{{ t("signs.hotel") }}</text>
-      <g v-for="w in windows" :key="`${w.x}-${w.y}`">
-        <rect :x="w.x" :y="w.y" width="34" height="30" rx="2" :fill="w.state === 0 ? '#5b4a9c' : '#fcd34d'" :class="{ lamp: w.state === 2 }" :style="`--d: ${w.x * 9}ms`" />
-        <path :d="`M${w.x + 17} ${w.y} v30`" stroke="#f5f0ff" stroke-width="2.5" />
+      <rect x="114" y="38" width="102" height="24" rx="5" class="acc" />
+      <text x="165" y="54" class="sign-on">{{ t("signs.hotel") }}</text>
+      <rect x="84" y="62" width="162" height="12" class="ln2" />
+      <rect x="90" y="74" width="150" height="194" class="bld" />
+      <g v-for="(floor, row) in hotelWindows" :key="row">
+        <rect
+          v-for="(light, col) in floor"
+          :key="col"
+          :x="106 + col * 32"
+          :y="86 + row * 26"
+          width="20"
+          height="16"
+          rx="2"
+          :class="[light === 1 ? 'lit' : light === 2 ? 'lit-warm' : 'door', { blink: row === 2 && col === 0 }]"
+        />
       </g>
-      <!-- Entrance -->
-      <rect x="238" y="232" width="64" height="51" fill="#fde68a" />
-      <path d="M270 232 v51" stroke="#7c3aed" stroke-width="3" />
-      <path d="M224 220 h92 l8 15 h-108 z" fill="#e11d48" />
-      <path d="M238 283 h64 l22 12 h-108 z" fill="#e11d48" />
-      <!-- Plants -->
-      <g v-for="x in [202, 338]" :key="x">
-        <circle :cx="x" cy="254" r="15" fill="#22a06b" />
-        <path :d="`M${x - 10} 266 h20 l-3 17 h-14 z`" fill="#fff" />
-      </g>
-      <!-- Guest with a suitcase -->
-      <g class="guest">
-        <g transform="translate(442 290) scale(-1.15 1.15)">
-          <ScenePerson shirt="#0ea5e9" trousers="#312e81" long-hair hair="#3b2314" />
-        </g>
-        <path d="M465 246 V214 h18 V246" stroke="#cbd5e1" stroke-width="3.5" fill="none" />
-        <rect x="456" y="240" width="36" height="46" rx="5" fill="#f59e0b" />
-        <path d="M467 240 v46 M481 240 v46" stroke="#b45309" stroke-width="3" />
-        <circle cx="463" cy="289" r="4" fill="#0f172a" />
-        <circle cx="485" cy="289" r="4" fill="#0f172a" />
-      </g>
+      <path d="M131 222 h68 l8 12 h-84 z" class="acc" />
+      <rect x="147" y="234" width="36" height="34" class="door" />
+      <rect x="164" y="238" width="2" height="30" class="ln2" />
     </g>
 
-    <!-- Shop: a cashier scans goods at the counter -->
+    <!-- Shop -->
     <g v-else-if="type === 'pos'">
-      <!-- Shelves -->
-      <rect x="20" y="36" width="204" height="190" rx="4" fill="#0a4b48" />
-      <g v-for="shelf in shelves" :key="shelf.y">
-        <g v-for="[x, w, h, fill] in shelf.goods" :key="x">
-          <rect :x="x" :y="shelf.y - h" :width="w" :height="h" rx="3" :fill="fill" />
-          <rect :x="x" :y="shelf.y - h * 0.62" :width="w" :height="h * 0.28" fill="#fff" opacity=".75" />
-        </g>
-        <rect x="20" :y="shelf.y" width="204" height="7" fill="#d9a566" />
-      </g>
-      <!-- Hanging sign -->
-      <path d="M286 -300 V46 M374 -300 V46" stroke="#99e0d6" stroke-width="2.5" />
-      <rect x="254" y="44" width="152" height="36" rx="7" fill="#fbbf24" />
-      <text x="330" y="69" class="sign" font-size="21" fill="#5b3500">{{ t("signs.pos") }}</text>
-      <!-- Cashier -->
-      <g transform="translate(300 292) scale(1.45)">
-        <ScenePerson shirt="#f43f5e" />
-        <path d="M-9 -76 V-58 H-13 V-30 H13 V-58 H9 V-76" fill="#fff" opacity=".92" />
-      </g>
-      <!-- Counter -->
-      <rect x="-200" y="222" width="940" height="13" fill="#f1c27d" />
-      <rect x="-200" y="235" width="940" height="90" fill="#a8683a" />
-      <path d="M60 246 v80 M180 246 v80 M300 246 v80 M420 246 v80" stroke="#8a5229" stroke-width="3" />
-      <!-- Cash register -->
-      <rect x="396" y="196" width="108" height="27" rx="4" fill="#cbd5e1" />
-      <rect x="432" y="205" width="36" height="6" rx="3" fill="#64748b" />
-      <path d="M408 196 L418 160 H492 L500 196 z" fill="#f8fafc" />
-      <g fill="#94a3b8">
-        <rect v-for="i in 12" :key="i" :x="425 + ((i - 1) % 4) * 16" :y="166 + Math.floor((i - 1) / 4) * 9" width="11" height="6" rx="1.5" />
-      </g>
-      <rect x="450" y="146" width="10" height="16" fill="#94a3b8" />
-      <rect x="418" y="112" width="74" height="36" rx="5" fill="#0f172a" />
-      <text x="455" y="137" class="sign" font-size="18" fill="#4ade80">$ 12.50</text>
-      <!-- Goods on the counter -->
-      <rect x="60" y="184" width="26" height="38" rx="4" fill="#38bdf8" />
-      <path d="M66 184 l4 -10 h6 l4 10 z" fill="#e0f2fe" />
-      <circle cx="108" cy="210" r="12" fill="#ef4444" />
-      <circle cx="130" cy="210" r="12" fill="#ef4444" />
-      <path d="M108 199 q2 -6 6 -7 M130 199 q2 -6 6 -7" stroke="#4ade80" stroke-width="3" stroke-linecap="round" fill="none" />
-      <!-- Item being scanned -->
-      <rect x="164" y="166" width="56" height="56" rx="4" fill="#fff" />
-      <rect x="164" y="166" width="56" height="12" rx="3" fill="#f59e0b" />
-      <rect v-for="(b, i) in barcode" :key="b" :x="177 + b" y="185" :width="i % 3 ? 2 : 3.5" height="28" fill="#0f172a" />
-      <!-- Scanner in the cashier's hand -->
-      <path d="M324 193 L176 188 V212 z" fill="#f43f5e" class="beam" opacity=".32" />
-      <path d="M176 200 H218" stroke="#e11d48" stroke-width="3" class="beam" />
-      <g transform="translate(340 206)">
-        <path d="M-16 -21 h30 q8 0 8 8 v4 h-38 z" fill="#0f172a" />
-        <path d="M2 -9 h15 l4 24 h-13 z" fill="#0f172a" />
-        <path d="M-16 -21 v12" stroke="#f43f5e" stroke-width="4" />
-        <circle cx="11" cy="3" r="8" fill="#e8b48c" />
-      </g>
+      <rect x="100" y="94" width="150" height="28" rx="5" class="acc" />
+      <text x="175" y="112" class="sign-on">{{ t("signs.pos") }}</text>
+      <rect x="62" y="122" width="226" height="10" class="ln2" />
+      <rect x="70" y="132" width="210" height="136" class="bld" />
+      <path
+        v-for="i in 7"
+        :key="i"
+        :d="`M${70 + (i - 1) * 30} 132 h30 v18 a15 6 0 0 1 -30 0 z`"
+        :class="i % 2 ? 'acc' : 'awn'"
+      />
+      <rect x="82" y="168" width="112" height="78" rx="4" class="door" />
+      <rect x="86" y="196" width="104" height="3" class="ln2" />
+      <rect x="86" y="228" width="104" height="3" class="ln2" />
+      <rect
+        v-for="(g, i) in goods"
+        :key="i"
+        :x="g[0]"
+        :y="g[1] ? 214 : 182"
+        width="10"
+        height="14"
+        rx="2"
+        :class="g[2]"
+        opacity=".8"
+      />
+      <rect x="206" y="176" width="58" height="92" rx="3" class="door" />
+      <circle cx="254" cy="224" r="2.5" class="ln" />
     </g>
 
-    <!-- School: students arrive and each one is marked present -->
+    <!-- School -->
     <g v-else-if="type === 'school'">
-      <circle cx="58" cy="66" r="24" fill="#fde047" />
-      <g fill="#fff" opacity=".9" class="cloud">
-        <path d="M104 104 a13 13 0 0 1 8 -24 a19 19 0 0 1 35 -3 a14 14 0 0 1 9 27 z" />
-        <path d="M430 118 a11 11 0 0 1 6 -20 a16 16 0 0 1 30 -2 a12 12 0 0 1 8 22 z" />
+      <rect x="44" y="80" width="3" height="188" class="ln" />
+      <path d="M47 82 h36 v22 h-36 z" class="acc flag" />
+      <rect x="64" y="148" width="212" height="10" class="ln2" />
+      <rect x="70" y="158" width="200" height="110" class="bld" />
+      <g v-for="x in [84, 108, 216, 240]" :key="x">
+        <rect v-for="y in [172, 210]" :key="y" :x="x" :y="y" width="16" height="20" rx="2" class="lit" />
       </g>
-      <!-- Wings -->
-      <rect x="66" y="158" width="408" height="125" fill="#f6dca0" />
-      <rect x="58" y="146" width="424" height="14" fill="#d9532c" />
-      <g v-for="x in [84, 132, 366, 414]" :key="x">
-        <rect :x="x" y="178" width="36" height="40" rx="2" fill="#5fb6dc" />
-        <path :d="`M${x + 18} 178 v40 M${x} 198 h36`" stroke="#fff" stroke-width="3" />
-      </g>
-      <!-- Middle part with the clock -->
-      <rect x="190" y="118" width="160" height="165" fill="#fbe8b6" />
-      <path d="M178 120 L270 60 L362 120 z" fill="#d9532c" />
-      <circle cx="270" cy="98" r="15" fill="#fff" />
-      <path d="M270 98 V88 M270 98 L277 102" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
-      <rect x="204" y="130" width="132" height="32" rx="4" fill="#14532d" />
-      <text x="270" y="152.5" class="sign" font-size="18" fill="#fff">{{ t("signs.school") }}</text>
-      <rect x="240" y="192" width="60" height="91" rx="3" fill="#8a4b22" />
-      <path d="M270 192 v91" stroke="#ffedb8" stroke-width="3" />
-      <!-- Flag -->
-      <path d="M270 62 V12" stroke="#f8fafc" stroke-width="4" />
-      <g class="flag">
-        <rect x="272" y="14" width="54" height="34" fill="#1d4ed8" />
-        <rect x="272" y="22.5" width="54" height="17" fill="#dc2626" />
-        <path d="M288 37 V32 h3 v-4 l3 -3 l3 3 v2 h2 v-2 l3 -3 l3 3 v4 h3 v5 z" fill="#fff" />
-      </g>
-      <!-- Students -->
-      <g v-for="(s, i) in [
-        { x: 116, shirt: '#ffffff', trousers: '#1e3a8a', backpack: '#f97316' },
-        { x: 196, shirt: '#ffffff', trousers: '#1e3a8a', backpack: '#e11d48', longHair: true },
-        { x: 380, shirt: '#ffffff', trousers: '#1e3a8a', backpack: '#7c3aed', waving: true },
-      ]" :key="s.x">
-        <g :transform="`translate(${s.x} 304)`">
-          <ScenePerson :shirt="s.shirt" :trousers="s.trousers" :backpack="s.backpack" :long-hair="s.longHair" :waving="s.waving" />
+      <rect x="128" y="122" width="84" height="146" class="bld2" />
+      <path d="M120 124 L170 86 L220 124 Z" class="col" />
+      <circle cx="170" cy="108" r="10" class="face" />
+      <path d="M170 101 V108 H175" class="hands" />
+      <rect x="134" y="130" width="72" height="18" rx="3" class="acc" />
+      <text x="170" y="143" class="sign-on small">{{ t("signs.school") }}</text>
+      <rect x="140" y="160" width="20" height="22" rx="2" class="lit" />
+      <rect x="180" y="160" width="20" height="22" rx="2" class="lit" />
+      <rect x="152" y="216" width="36" height="52" rx="3" class="door" />
+      <rect x="169" y="220" width="2" height="48" class="ln2" />
+    </g>
+
+    <!-- ===== Floating screen of our system ===== -->
+    <g class="float">
+      <rect x="306" y="72" width="196" height="190" rx="12" class="shadow" />
+      <rect x="300" y="64" width="196" height="190" rx="12" class="win" />
+      <circle v-for="x in [314, 324, 334]" :key="x" :cx="x" cy="78" r="3" class="ln" />
+      <path d="M300 90 H496" class="divider" />
+
+      <!-- Loan: total lent, monthly lending, borrowers -->
+      <g v-if="type === 'loan'">
+        <text x="312" y="110" class="label">{{ t("screens.loan.stats.0") }}</text>
+        <text x="312" y="134" class="value">$48.2K</text>
+        <text x="484" y="134" class="trend">↑ 12%</text>
+        <rect
+          v-for="(h, i) in loanBars"
+          :key="i"
+          :x="314 + i * 24"
+          :y="190 - h"
+          width="14"
+          :height="h"
+          rx="3"
+          class="bar"
+          :class="i === loanBars.length - 1 ? 'acc' : 'acc-soft'"
+          :style="`--d: ${i * 70}ms`"
+        />
+        <g v-for="(r, i) in loanRows" :key="i" class="row" :style="`--d: ${500 + i * 150}ms`">
+          <text x="312" :y="214 + i * 22" class="cell">{{ t(`screens.loan.names.${r.name}`) }}</text>
+          <text x="432" :y="214 + i * 22" class="cell-num">{{ r.amount }}</text>
+          <rect x="440" :y="203 + i * 22" width="44" height="15" rx="7.5" :class="`${r.status}-soft`" />
+          <text x="462" :y="213.5 + i * 22" class="pill" :class="`${r.status}-text`">
+            {{ t(`screens.loan.status.${r.status}`) }}
+          </text>
         </g>
-        <g class="tick" :style="`--d: ${600 + i * 500}ms`">
-          <circle :cx="s.x" cy="174" r="13" fill="#16a34a" stroke="#fff" stroke-width="3" />
-          <path :d="`M${s.x - 5.5} 174 l4 4.5 l7.5 -8.5`" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+
+      <!-- Hotel: room board and the guest checking in -->
+      <g v-else-if="type === 'hotel'">
+        <rect
+          v-for="(state, i) in rooms"
+          :key="i"
+          :x="312 + (i % 4) * 44"
+          :y="102 + Math.floor(i / 4) * 36"
+          width="38"
+          height="30"
+          rx="6"
+          :class="state === 1 ? 'room-busy' : state === 2 ? 'room-clean' : 'room-free'"
+        />
+        <text
+          v-for="(state, i) in rooms"
+          :key="`n${i}`"
+          :x="331 + (i % 4) * 44"
+          :y="121 + Math.floor(i / 4) * 36"
+          class="room-no"
+        >{{ i < 4 ? 101 + i : 201 + i - 4 }}</text>
+        <g class="row" style="--d: 400ms">
+          <circle cx="320" cy="191" r="8" class="ln2" />
+          <text x="334" y="194.5" class="cell">{{ t("screens.hotel.guest") }}</text>
+          <text x="484" y="194.5" class="cell-num">{{ t("screens.hotel.details.0") }} 201</text>
         </g>
+        <rect x="312" y="212" width="172" height="28" rx="7" class="acc" />
+        <text x="398" y="230" class="btn">{{ t("screens.hotel.checkIn") }}</text>
+      </g>
+
+      <!-- Shop: the order being rung up -->
+      <g v-else-if="type === 'pos'">
+        <text x="312" y="110" class="label">{{ t("screens.pos.receipt") }}</text>
+        <g v-for="(r, i) in receipt" :key="i" class="row" :style="`--d: ${200 + i * 260}ms`">
+          <text x="312" :y="132 + i * 20" class="cell">{{ t(`screens.pos.products.${r.item}`) }}</text>
+          <text x="484" :y="132 + i * 20" class="cell-num">{{ r.price }}</text>
+        </g>
+        <path d="M312 184 H484" class="dash" />
+        <text x="312" y="204" class="label">{{ t("screens.pos.total") }}</text>
+        <text x="484" y="205" class="total">$10.00</text>
+        <rect x="312" y="216" width="172" height="26" rx="7" class="acc" />
+        <text x="398" y="233" class="btn">{{ t("screens.pos.pay") }}</text>
+      </g>
+
+      <!-- School: today's attendance -->
+      <g v-else-if="type === 'school'">
+        <text x="312" y="110" class="label">{{ t("screens.school.title") }}</text>
+        <text x="484" y="110" class="cell-num">{{ t("screens.school.className") }}</text>
+        <g v-for="(s, i) in students" :key="i">
+          <circle cx="320" :cy="132 + i * 28" r="8" class="ln2" />
+          <text x="334" :y="135.5 + i * 28" class="cell">{{ t(`screens.school.names.${s.name}`) }}</text>
+          <text x="462" :y="135.5 + i * 28" class="cell-num">{{ s.time ?? "—" }}</text>
+          <g class="tick" :style="`--d: ${300 + i * 220}ms`">
+            <circle cx="476" :cy="132 + i * 28" r="7" :class="s.time ? 'ok' : 'bad'" />
+            <path v-if="s.time" :d="`M472.5 ${132 + i * 28} l2.5 2.8 l4.5 -5.3`" class="mark" />
+            <path v-else :d="`M473.5 ${129.5 + i * 28} l5 5 M478.5 ${129.5 + i * 28} l-5 5`" class="mark" />
+          </g>
+        </g>
+        <path d="M312 208 H484" class="dash" />
+        <text x="312" y="235" class="value">96%</text>
+        <text x="484" y="234" class="cell-num">{{ t("screens.school.rate") }}</text>
       </g>
     </g>
   </svg>
 </template>
 
 <style scoped>
-.sign {
-  text-anchor: middle;
-  font-weight: 700;
+/* Theme colours: they follow the site's dark/light switch */
+svg {
+  --bad: #d98c8c;
+  font-family: inherit;
 }
-.route,
-.route-tip {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+:where(html.light) svg {
+  --bad: #a33b3b;
 }
-.route {
-  stroke-dasharray: 2 9;
-}
+
+.bg { fill: var(--color-page-alt); }
+.ground { fill: var(--color-slate-800); fill-opacity: 0.5; }
+
+/* Buildings */
+.bld { fill: var(--color-slate-800); }
+.bld2 { fill: var(--color-slate-700); }
+.col { fill: var(--color-slate-700); }
+.door { fill: var(--color-slate-950); }
+.awn { fill: var(--color-slate-300); }
+.lit { fill: var(--color-accent); opacity: 0.45; }
+.lit-warm { fill: var(--color-code-string); opacity: 0.5; }
+.face { fill: var(--color-slate-300); }
+.hands { fill: none; stroke: var(--color-slate-800); stroke-width: 2; stroke-linecap: round; }
+.sign { fill: var(--color-strong); font-size: 10px; font-weight: 700; text-anchor: middle; letter-spacing: 0.05em; }
+.sign-on { fill: var(--color-panel); font-size: 12px; font-weight: 700; text-anchor: middle; letter-spacing: 0.05em; }
+.sign-on.small { font-size: 9.5px; }
+.coin { fill: var(--color-panel); font-size: 14px; font-weight: 800; text-anchor: middle; }
+
+/* Floating screen */
+.shadow { fill: #000; opacity: 0.3; }
+:where(html.light) .shadow { opacity: 0.08; }
+.win { fill: var(--color-panel); stroke: var(--color-slate-700); stroke-width: 1.5; }
+.divider { stroke: var(--color-slate-700); stroke-width: 1.5; }
+.ln { fill: var(--color-slate-600); }
+.ln2 { fill: var(--color-slate-700); }
+.acc { fill: var(--color-accent); }
+.acc-soft { fill: var(--color-accent); opacity: 0.35; }
+.ok { fill: var(--color-code-done); }
+.warn { fill: var(--color-code-string); }
+.bad { fill: var(--bad); }
+.ok-soft { fill: var(--color-code-done); opacity: 0.18; }
+.warn-soft { fill: var(--color-code-string); opacity: 0.18; }
+
+.value { fill: var(--color-strong); font-size: 20px; font-weight: 700; }
+.trend { fill: var(--color-code-done); font-size: 10px; font-weight: 700; text-anchor: end; }
+.total { fill: var(--color-strong); font-size: 15px; font-weight: 700; text-anchor: end; }
+.room-no { fill: var(--color-slate-300); font-size: 10px; font-weight: 700; text-anchor: middle; }
+.label { fill: var(--color-slate-400); font-size: 9px; }
+.cell { fill: var(--color-slate-300); font-size: 9px; }
+.cell-num { fill: var(--color-slate-400); font-size: 9px; text-anchor: end; }
+.pill { font-size: 8px; font-weight: 700; text-anchor: middle; }
+.ok-text { fill: var(--color-code-done); }
+.warn-text { fill: var(--color-code-string); }
+.btn { fill: var(--color-panel); font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+
+.room-busy { fill: var(--color-accent); fill-opacity: 0.2; stroke: var(--color-accent); stroke-opacity: 0.6; }
+.room-free { fill: var(--color-slate-800); }
+.room-clean { fill: var(--color-code-string); fill-opacity: 0.18; stroke: var(--color-code-string); stroke-opacity: 0.5; }
+
+.dash { stroke: var(--color-slate-600); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.mark { fill: none; stroke: var(--color-panel); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The picture is complete when still; parts only move when it is on screen and motion is welcome */
 @media (prefers-reduced-motion: no-preference) {
-  .in-view .route {
-    animation: march 1.2s linear infinite;
-  }
-  .in-view .coin {
-    animation: hop 1.8s ease-in-out var(--d) infinite;
-  }
-  .in-view .lamp {
-    animation: lamp 6s steps(1) var(--d) infinite;
-  }
-  .in-view .guest {
-    animation: arrive 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .in-view .beam {
-    animation: beam 1.4s ease-in-out infinite;
-  }
-  .in-view .cloud {
-    animation: drift 9s ease-in-out infinite alternate;
-  }
-  .in-view .flag {
-    transform-origin: 272px 31px;
-    animation: flag 1.8s ease-in-out infinite alternate;
-  }
-  .tick {
+  .bar,
+  .tick,
+  .flag {
     transform-box: fill-box;
-    transform-origin: center;
   }
-  .in-view .tick {
-    animation: tick 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both;
-  }
+  .bar { transform-origin: bottom; }
+  .tick { transform-origin: center; }
+  .flag { transform-origin: left center; }
+
+  .in-view .float { animation: bob 5s ease-in-out infinite; }
+  .in-view .bar { animation: grow 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both; }
+  .in-view .row { animation: row-in 0.5s ease-out var(--d) both; }
+  .in-view .tick { animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both; }
+  .in-view .blink { animation: blink 2.4s ease-in-out infinite; }
+  .in-view .flag { animation: wave 3s ease-in-out infinite; }
 }
 
-@keyframes march {
-  to { stroke-dashoffset: -22; }
+@keyframes bob {
+  50% { transform: translateY(-6px); }
 }
-@keyframes hop {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-7px); }
+@keyframes grow {
+  from { transform: scaleY(0); }
 }
-@keyframes lamp {
-  0%, 100% { fill: #fcd34d; }
-  55% { fill: #5b4a9c; }
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-8px); }
 }
-@keyframes arrive {
-  from { transform: translateX(70px); opacity: 0; }
+@keyframes pop {
+  from { opacity: 0; transform: scale(0); }
 }
-@keyframes beam {
-  0%, 100% { opacity: 0.1; }
-  50% { opacity: 0.6; }
+@keyframes blink {
+  50% { opacity: 0.1; }
 }
-@keyframes drift {
-  to { transform: translateX(16px); }
-}
-@keyframes flag {
-  from { transform: skewY(-4deg); }
-  to { transform: skewY(5deg) scaleX(0.95); }
-}
-@keyframes tick {
-  from { transform: scale(0); opacity: 0; }
+@keyframes wave {
+  50% { transform: skewY(-6deg) scaleX(0.92); }
 }
 </style>
